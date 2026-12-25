@@ -2,1000 +2,1046 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>طرف الفيلم</title>
-<meta name="claude:search" content="موقع بحث عن أفلام بوصف المشاهد. تكتب وصف مشهد تتذكره من فيلم نسيت اسمه ويطلع لك الفيلم. باللغة العربية والإنجليزية. Movie scene finder, describe a scene and find the movie name.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طرف الفيلم — وش اسم الفيلم؟</title>
+<meta name="description" content="وصّف مشهد من أي فيلم أو مسلسل وبنقولك اسمه. يدعم العربية والإنجليزية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* — tokens & plan: cinematic dark, gold accent, Tajawal arabic, single-column centered — */
+/* =====================================================
+   DESIGN SYSTEM — PREMIUM GLASSMORPHISM
+   ===================================================== */
 :root {
-  --bg: #07070d;
-  --bg2: #0c0c16;
-  --surface: #111119;
-  --surface-h: #18182a;
+  --bg: #06060e;
+  --bg2: #0c0c1a;
+  --surface: rgba(255,255,255,0.04);
+  --surface2: rgba(255,255,255,0.07);
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.08);
   --gold: #c9a84c;
-  --gold-soft: #d4b86a;
-  --gold-dim: #8a7434;
-  --text: #e4ddd2;
-  --text-m: #7a7484;
-  --text-d: #4a4454;
-  --red: #c0392b;
-  --border: rgba(255,255,255,0.06);
-  --radius: 12px;
-  --font: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
-  color-scheme: dark;
+  --gold-dim: rgba(201,168,76,0.25);
+  --gold-glow: rgba(201,168,76,0.15);
+  --purple: #8b7cf7;
+  --purple-dim: rgba(139,124,247,0.15);
+  --text: #f0ece4;
+  --text2: rgba(240,236,228,0.6);
+  --text3: rgba(240,236,228,0.35);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: 'Tajawal', sans-serif;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-html { height:100%; scroll-behavior:smooth; }
+[data-theme="light"] {
+  --bg: #f4f1ec;
+  --bg2: #eae6df;
+  --surface: rgba(0,0,0,0.04);
+  --surface2: rgba(0,0,0,0.07);
+  --glass: rgba(255,255,255,0.7);
+  --glass-border: rgba(0,0,0,0.08);
+  --gold: #a8882e;
+  --gold-dim: rgba(168,136,46,0.15);
+  --gold-glow: rgba(168,136,46,0.1);
+  --purple: #6b5ce7;
+  --purple-dim: rgba(107,92,231,0.1);
+  --text: #1a1a2e;
+  --text2: rgba(26,26,46,0.6);
+  --text3: rgba(26,26,46,0.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-  min-height:100%; background:var(--bg); color:var(--text);
-  font-family:var(--font); font-size:16px; line-height:1.7;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
 }
-</style>
 
-<style>
-/* — grain overlay — */
+/* — Film grain overlay — */
 .grain {
-  position:fixed; inset:0; pointer-events:none; z-index:9999; opacity:0.03;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-</style>
 
-<style>
-/* — hero — */
+/* =====================================================
+   SPLASH / LOGIN PAGE
+   ===================================================== */
+.splash {
+  position: fixed; inset: 0; z-index: 10000;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 30% 20%, rgba(139,124,247,0.08), transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(201,168,76,0.06), transparent 60%),
+              var(--bg);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.splash-particles {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.splash-particles span {
+  position: absolute; border-radius: 50%; opacity: 0.15;
+  animation: float 20s infinite ease-in-out;
+}
+.splash-particles span:nth-child(1) { width:300px;height:300px;background:var(--purple);top:-5%;right:-5%;animation-delay:0s; }
+.splash-particles span:nth-child(2) { width:200px;height:200px;background:var(--gold);bottom:10%;left:-3%;animation-delay:-7s; }
+.splash-particles span:nth-child(3) { width:150px;height:150px;background:var(--purple);bottom:-5%;right:20%;animation-delay:-14s; }
+
+@keyframes float {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-40px) scale(1.1); }
+  66% { transform: translate(-20px,30px) scale(0.95); }
+}
+
+.splash-card {
+  position: relative; z-index: 1;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: 90%; max-width: 400px;
+  text-align: center;
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.splash-logo {
+  width: 80px; height: 80px; margin: 0 auto 20px;
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  animation: logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100% { box-shadow: 0 0 0 0 var(--gold-dim); }
+  50% { box-shadow: 0 0 30px 8px var(--gold-dim); }
+}
+.splash-logo svg { width: 44px; height: 44px; fill: #fff; }
+
+.splash-title {
+  font-size: 28px; font-weight: 900; color: var(--gold);
+  margin-bottom: 8px; letter-spacing: -0.5px;
+}
+.splash-sub {
+  font-size: 14px; color: var(--text2); margin-bottom: 32px; line-height: 1.6;
+}
+
+.splash-input {
+  width: 100%; padding: 14px 20px;
+  background: var(--surface2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text); font-family: var(--font); font-size: 15px;
+  outline: none; text-align: center;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  margin-bottom: 16px;
+}
+.splash-input::placeholder { color: var(--text3); }
+.splash-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-dim);
+}
+
+.splash-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--gold), #d4b85a);
+  border: none; border-radius: var(--radius-sm);
+  color: #0a0a12; font-family: var(--font); font-size: 16px; font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.splash-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--gold-dim); }
+.splash-btn:active { transform: translateY(0); }
+
+.splash-skip {
+  display: inline-block; margin-top: 16px;
+  font-size: 13px; color: var(--text3); cursor: pointer;
+  transition: color var(--transition);
+}
+.splash-skip:hover { color: var(--text2); }
+
+/* =====================================================
+   APP WRAPPER + STICKY HEADER
+   ===================================================== */
+.app { min-height: 100vh; }
+
+.header {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(6,6,14,0.75);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: background var(--transition);
+}
+[data-theme="light"] .header { background: rgba(244,241,236,0.8); }
+
+.header-right { display: flex; align-items: center; gap: 12px; }
+.header-logo {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.header-logo svg { width: 18px; height: 18px; fill: #fff; }
+.header-brand { font-size: 18px; font-weight: 800; color: var(--gold); }
+
+.header-left { display: flex; align-items: center; gap: 12px; }
+
+.user-greeting {
+  font-size: 13px; color: var(--text2);
+  display: none;
+}
+.user-greeting.show { display: block; }
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  background: var(--surface2);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text2);
+  transition: all var(--transition);
+  font-size: 16px; line-height: 1;
+}
+.theme-toggle:hover { background: var(--surface); border-color: var(--gold-dim); color: var(--gold); }
+
+/* =====================================================
+   HERO
+   ===================================================== */
 .hero {
-  position:relative; padding:80px 24px 40px; text-align:center;
-  overflow:hidden;
+  text-align: center;
+  padding: 48px 24px 20px;
 }
-.hero::before {
-  content:''; position:absolute; inset:0; z-index:0;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(60,30,90,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 40% 60% at 80% 80%, rgba(30,50,90,0.06) 0%, transparent 60%);
+.hero-title {
+  font-size: 36px; font-weight: 900;
+  background: linear-gradient(135deg, var(--gold), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
 }
-.hero-content { position:relative; z-index:1; }
+.hero-sub {
+  font-size: 15px; color: var(--text2); max-width: 500px; margin: 0 auto;
+  line-height: 1.7;
+}
 
-.logo-icon {
-  width:64px; height:64px; margin:0 auto 20px;
-  background:linear-gradient(135deg, var(--gold), var(--gold-dim));
-  border-radius:16px; display:flex; align-items:center; justify-content:center;
-  box-shadow:0 8px 32px rgba(201,168,76,0.15);
-}
-.logo-icon svg { width:34px; height:34px; }
+/* =====================================================
+   SEARCH
+   ===================================================== */
+.search-section { padding: 0 24px 20px; max-width: 640px; margin: 0 auto; }
 
-.hero h1 {
-  font-size:clamp(2.4rem, 7vw, 4rem); font-weight:900;
-  background:linear-gradient(135deg, var(--gold-soft), var(--gold), var(--gold-dim));
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-  background-clip:text; letter-spacing:-0.02em;
-  animation:fadeUp 0.8s ease-out both;
-}
-.hero .sub {
-  font-size:clamp(1rem, 3vw, 1.2rem); color:var(--text-m);
-  margin-top:8px; font-weight:400;
-  animation:fadeUp 0.8s ease-out 0.15s both;
-}
-@keyframes fadeUp {
-  from { opacity:0; transform:translateY(16px); }
-  to { opacity:1; transform:translateY(0); }
-}
-</style>
-
-<style>
-/* — search — */
 .search-wrap {
-  max-width:680px; margin:0 auto; padding:0 24px;
-  animation:fadeUp 0.8s ease-out 0.3s both;
+  position: relative;
+  display: flex; align-items: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  overflow: hidden;
 }
+.search-wrap:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-dim), 0 8px 32px rgba(0,0,0,0.3);
+}
+
 .search-box {
-  position:relative; margin-top:32px;
+  flex: 1; padding: 16px 20px;
+  background: transparent; border: none; outline: none;
+  color: var(--text); font-family: var(--font); font-size: 16px;
+  min-width: 0;
 }
-.search-box input {
-  width:100%; padding:18px 56px 18px 20px;
-  background:var(--surface); border:1.5px solid var(--border);
-  border-radius:var(--radius); color:var(--text);
-  font-family:var(--font); font-size:1.05rem; font-weight:500;
-  outline:none; transition:border-color 0.3s, box-shadow 0.3s;
-  direction:rtl;
+.search-box::placeholder { color: var(--text3); }
+
+#searchBtn {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; min-width: 48px; height: 48px;
+  background: transparent; border: none;
+  color: var(--text3); cursor: pointer;
+  transition: color var(--transition);
 }
-.search-box input::placeholder { color:var(--text-d); font-weight:400; }
-.search-box input:focus {
-  border-color:var(--gold-dim);
-  box-shadow:0 0 0 3px rgba(201,168,76,0.1), 0 8px 32px rgba(0,0,0,0.3);
+#searchBtn:hover { color: var(--gold); }
+#searchBtn svg { width: 20px; height: 20px; }
+
+.clip-hint {
+  text-align: center; padding: 8px 0 0;
+  font-size: 12px; color: var(--text3);
 }
-.search-btn {
-  position:absolute; left:8px; top:50%; transform:translateY(-50%);
-  width:40px; height:40px; border-radius:10px;
-  background:linear-gradient(135deg, var(--gold), var(--gold-dim));
-  border:none; cursor:pointer; display:flex; align-items:center; justify-content:center;
-  transition:transform 0.2s, opacity 0.2s;
-}
-.search-btn:hover { transform:translateY(-50%) scale(1.05); }
-.search-btn:active { transform:translateY(-50%) scale(0.97); }
-.search-btn svg { width:18px; height:18px; fill:var(--bg); }
 
 .chips {
-  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
-  margin-top:16px; animation:fadeUp 0.8s ease-out 0.45s both;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  padding: 14px 0 0;
 }
 .chip {
-  padding:7px 14px; border-radius:20px;
-  background:var(--surface); border:1px solid var(--border);
-  color:var(--text-m); font-size:0.82rem; font-weight:500;
-  cursor:pointer; transition:all 0.2s; white-space:nowrap;
-  font-family:var(--font);
+  padding: 7px 14px;
+  background: var(--surface2);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  color: var(--text2); font-family: var(--font); font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
 }
-.chip:hover { background:var(--surface-h); color:var(--text); border-color:var(--gold-dim); }
-</style>
+.chip:hover {
+  background: var(--gold-dim);
+  border-color: var(--gold);
+  color: var(--gold);
+}
 
-<style>
-/* — results — */
-.results-section {
-  max-width:800px; margin:0 auto; padding:40px 24px 80px;
-}
+/* =====================================================
+   RESULTS
+   ===================================================== */
+.results-section { padding: 0 24px 60px; max-width: 1000px; margin: 0 auto; }
+
 .results-header {
-  display:flex; align-items:center; gap:10px;
-  margin-bottom:20px; opacity:0;
-  transition:opacity 0.4s;
+  display: none; align-items: center; gap: 10px;
+  margin-bottom: 20px; padding: 0 4px;
 }
-.results-header.show { opacity:1; }
-.results-header h2 {
-  font-size:1.1rem; font-weight:700; color:var(--text);
-}
-.results-header .count {
-  font-size:0.85rem; color:var(--text-m); font-weight:400;
-}
+.results-header.show { display: flex; }
+.results-header h2 { font-size: 18px; font-weight: 700; color: var(--text); }
+#resCount { font-size: 13px; color: var(--text3); }
 
 .results-grid {
-  display:flex; flex-direction:column; gap:16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
 }
 
+/* — Movie Card (Glassmorphism) — */
 .movie-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); overflow:hidden;
-  transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-  cursor:default;
-  animation:cardIn 0.4s ease-out both;
+  position: relative;
+  animation: fadeInUp 0.5s ease both;
 }
-.movie-card:hover {
-  transform:translateY(-2px);
-  border-color:rgba(201,168,76,0.2);
-  box-shadow:0 12px 40px rgba(0,0,0,0.3);
+.card-inner {
+  position: relative; overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
-@keyframes cardIn {
-  from { opacity:0; transform:translateY(12px); }
-  to { opacity:1; transform:translateY(0); }
+.card-inner:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  border-color: var(--gold-dim);
 }
 
-.card-inner {
-  display:flex; gap:0;
-}
 .card-accent {
-  width:5px; flex-shrink:0;
+  position: absolute; top: 0; right: 0; width: 4px; height: 100%;
+  border-radius: 0 var(--radius) var(--radius) 0;
 }
+
 .card-poster {
-  width:100px; min-height:140px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  position:relative; overflow:hidden;
+  position: relative; height: 200px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
 }
 .card-poster img {
-  width:100%; height:100%; object-fit:cover; position:absolute; inset:0;
-  z-index:1;
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s ease;
 }
-.card-poster .poster-letter {
-  font-size:2.4rem; font-weight:900; color:rgba(255,255,255,0.15);
-  position:relative; z-index:0;
+.card-inner:hover .card-poster img { transform: scale(1.05); }
+.poster-letter {
+  position: absolute; font-size: 56px; font-weight: 900;
+  color: rgba(255,255,255,0.08); pointer-events: none;
 }
-.card-poster .poster-year {
-  position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
-  font-size:0.65rem; color:rgba(255,255,255,0.3); font-weight:700;
-  z-index:0;
+.poster-year {
+  position: absolute; bottom: 10px; left: 10px;
+  background: rgba(0,0,0,0.6); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 8px; border-radius: 6px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
-.card-body {
-  flex:1; padding:16px 18px; min-width:0;
-}
-.card-titles {
-  display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px;
-}
+
+.card-body { padding: 16px; }
+
+.card-titles { margin-bottom: 10px; }
 .series-badge {
-  background:linear-gradient(135deg, #8e44ad, #9b59b6); color:#fff;
-  font-size:0.6rem; font-weight:700; padding:2px 8px; border-radius:4px;
-  align-self:center; white-space:nowrap;
+  display: inline-block; padding: 2px 8px; margin-bottom: 6px;
+  background: var(--purple-dim); color: var(--purple);
+  font-size: 11px; font-weight: 700; border-radius: 4px;
 }
 .card-title-ar {
-  font-size:1.15rem; font-weight:800; color:var(--text);
-  line-height:1.3;
+  display: block; font-size: 17px; font-weight: 800;
+  color: var(--text); margin-bottom: 2px;
 }
 .card-title-en {
-  font-size:0.82rem; font-weight:500; color:var(--text-m);
-  direction:ltr;
+  display: block; font-size: 12px; color: var(--text3);
+  direction: ltr; text-align: right;
 }
+
 .card-meta {
-  display:flex; flex-wrap:wrap; align-items:center; gap:6px;
-  margin-top:8px;
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
 }
 .meta-tag {
-  padding:3px 8px; border-radius:6px;
-  font-size:0.72rem; font-weight:600;
-  background:rgba(255,255,255,0.05); color:var(--text-m);
+  padding: 3px 8px;
+  background: var(--surface2);
+  border-radius: var(--radius-xs);
+  font-size: 11px; font-weight: 500; color: var(--text2);
 }
-.meta-year {
-  font-variant-numeric:tabular-nums;
-  color:var(--gold); background:rgba(201,168,76,0.1);
-}
-.meta-rating {
-  color:#e8c34a; background:rgba(232,195,74,0.1);
-}
+.meta-rating { color: var(--gold); }
+
 .card-overview {
-  margin-top:10px; font-size:0.88rem; color:var(--text-m);
-  line-height:1.6; font-weight:400;
-}
-.card-match {
-  margin-top:10px; padding:8px 12px; border-radius:8px;
-  background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.1);
-  font-size:0.82rem; color:var(--gold-soft); line-height:1.5;
-}
-.card-match strong { color:var(--gold); font-weight:700; }
-
-.card-platforms {
-  display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;
-}
-.platform-badge {
-  display:inline-flex; align-items:center; gap:4px;
-  padding:4px 10px; border-radius:6px;
-  font-size:0.72rem; font-weight:600;
-  text-decoration:none; transition:opacity 0.2s;
-  color:#fff;
-}
-.platform-badge:hover { opacity:0.85; }
-.p-netflix { background:#b20710; }
-.p-shahid { background:#1a6fcc; }
-.p-disney { background:#0d1e6b; }
-.p-prime { background:#00a3d9; }
-.p-apple { background:#2a2a2a; }
-.p-osn { background:#6a1f8e; }
-.p-tod { background:#0a8043; }
-.p-jarir { background:#c73a2b; }
-
-@media(max-width:600px) {
-  .card-poster { width:72px; min-height:110px; }
-  .card-body { padding:12px 14px; }
-  .card-title-ar { font-size:1.05rem; }
-  .hero { padding:60px 20px 30px; }
-}
-</style>
-
-<style>
-/* — welcome onboarding — */
-.welcome {
-  max-width:600px; margin:0 auto; padding:0 24px;
-  animation:fadeUp 0.6s ease-out 0.2s both;
-}
-.welcome-inner {
-  position:relative;
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:16px; padding:28px 24px 24px;
-  box-shadow:0 12px 48px rgba(0,0,0,0.3);
-}
-.welcome-close {
-  position:absolute; top:12px; left:12px;
-  background:none; border:none; color:var(--text-d);
-  font-size:1.1rem; cursor:pointer; padding:4px 8px;
-  border-radius:6px; transition:color 0.2s;
-}
-.welcome-close:hover { color:var(--text); }
-.welcome-title {
-  font-size:1.3rem; font-weight:800; margin-bottom:10px;
-  color:var(--gold-soft);
-}
-.welcome-text {
-  font-size:0.92rem; color:var(--text-m); line-height:1.7;
-  margin-bottom:18px;
-}
-.welcome-text strong { color:var(--gold); }
-.welcome-steps {
-  display:flex; flex-direction:column; gap:14px;
-  margin-bottom:20px;
-}
-.welcome-step {
-  display:flex; align-items:flex-start; gap:12px;
-}
-.step-num {
-  width:28px; height:28px; border-radius:8px; flex-shrink:0;
-  background:linear-gradient(135deg, var(--gold), var(--gold-dim));
-  color:var(--bg); font-size:0.82rem; font-weight:800;
-  display:flex; align-items:center; justify-content:center;
-  margin-top:2px;
-}
-.welcome-step strong {
-  display:block; font-size:0.9rem; font-weight:700;
-  color:var(--text); margin-bottom:2px;
-}
-.welcome-step p {
-  font-size:0.82rem; color:var(--text-m); line-height:1.5;
-  margin:0;
-}
-.welcome-start {
-  width:100%; padding:12px; border-radius:10px;
-  background:linear-gradient(135deg, var(--gold), var(--gold-dim));
-  border:none; color:var(--bg); font-family:var(--font);
-  font-size:1rem; font-weight:700; cursor:pointer;
-  transition:transform 0.2s, box-shadow 0.2s;
-}
-.welcome-start:hover {
-  transform:translateY(-1px);
-  box-shadow:0 6px 24px rgba(201,168,76,0.25);
-}
-.welcome-start:active { transform:translateY(0); }
-.welcome.hidden { display:none; }
-
-/* — clip hint — */
-.clip-hint {
-  display:flex; align-items:center; gap:8px;
-  margin-top:14px; padding:10px 14px;
-  background:rgba(255,255,255,0.03); border:1px solid var(--border);
-  border-radius:10px; font-size:0.82rem; color:var(--text-m);
-  animation:fadeUp 0.8s ease-out 0.5s both;
-}
-.clip-icon {
-  width:24px; height:24px; border-radius:6px;
-  background:linear-gradient(135deg, #25f4ee, #fe2c55);
-  display:flex; align-items:center; justify-content:center;
-  flex-shrink:0; color:#fff;
+  font-size: 13px; line-height: 1.7; color: var(--text2);
+  margin-bottom: 12px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* — empty state — */
-.empty-state {
-  text-align:center; padding:60px 20px;
-}
-.empty-icon {
-  width:80px; height:80px; margin:0 auto 16px;
-  border-radius:50%; background:var(--surface);
-  display:flex; align-items:center; justify-content:center;
-  border:1px solid var(--border);
-}
-.empty-icon svg { width:36px; height:36px; opacity:0.3; }
-.empty-state h3 {
-  font-size:1.1rem; font-weight:700; color:var(--text-m);
-  margin-bottom:6px;
-}
-.empty-state p {
-  font-size:0.88rem; color:var(--text-d); max-width:360px;
-  margin:0 auto;
-}
-
-/* — no results — */
-.no-results { display:none; }
-.no-results.show { display:block; }
-
-/* — footer — */
-.footer {
-  text-align:center; padding:40px 24px;
-  border-top:1px solid var(--border);
-  color:var(--text-d); font-size:0.78rem;
-}
-
-/* — loading shimmer — */
-.shimmer-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); height:140px;
-  position:relative; overflow:hidden;
-}
-.shimmer-card::after {
-  content:''; position:absolute; inset:0;
-  background:linear-gradient(90deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%);
-  animation:shimmer 1.5s infinite;
-}
-@keyframes shimmer {
-  from { transform:translateX(-100%); }
-  to { transform:translateX(100%); }
-}
-
-/* — confidence bar — */
-.confidence {
-  display:flex; align-items:center; gap:8px; margin-top:8px;
-}
+.confidence { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .confidence-bar {
-  flex:1; height:3px; border-radius:2px;
-  background:rgba(255,255,255,0.05); overflow:hidden;
+  flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden;
 }
 .confidence-fill {
-  height:100%; border-radius:2px;
-  background:linear-gradient(90deg, var(--gold-dim), var(--gold));
-  transition:width 0.6s ease-out;
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--purple));
+  transition: width 0.5s ease;
 }
-.confidence-label {
-  font-size:0.7rem; color:var(--text-d); font-weight:600;
-  font-variant-numeric:tabular-nums;
-  min-width:32px; text-align:left;
-}
-.searching {
-  grid-column:1 / -1; text-align:center; padding:48px 20px;
-  color:var(--gold); font-size:1.05rem; font-weight:600;
-  animation:pulse 1.2s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
-</style>
+.confidence-label { font-size: 11px; color: var(--text3); font-weight: 700; }
 
-<style>
-/* — admin panel — */
+.card-platforms { display: flex; flex-wrap: wrap; gap: 6px; }
+.platform-badge {
+  display: inline-block; padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 11px; font-weight: 600;
+  text-decoration: none; color: #fff;
+  transition: transform var(--transition), opacity var(--transition);
+}
+.platform-badge:hover { transform: scale(1.05); opacity: 0.85; }
+.p-netflix { background: #e50914; }
+.p-shahid { background: #6d28d9; }
+.p-disney { background: #113ccf; }
+.p-prime { background: #00a8e1; }
+.p-apple { background: #555; }
+.p-osn { background: #6366f1; }
+.p-tod { background: #ff6b00; }
+.p-starz { background: #1a1a2e; }
+
+/* — States — */
+.searching {
+  text-align: center; padding: 60px 20px;
+  font-size: 18px; color: var(--text2);
+  animation: searchPulse 1.5s ease-in-out infinite;
+}
+@keyframes searchPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+#noRes {
+  display: none; text-align: center; padding: 60px 20px;
+}
+#noRes.show { display: block; }
+#noRes h3 { font-size: 20px; color: var(--text); margin-bottom: 8px; }
+#noRes p { font-size: 14px; color: var(--text2); }
+
+#defaultState {
+  text-align: center; padding: 48px 20px;
+  color: var(--text3); font-size: 14px;
+}
+
+/* — Footer — */
+.footer {
+  text-align: center; padding: 24px;
+  font-size: 12px; color: var(--text3);
+  border-top: 1px solid var(--glass-border);
+}
+
+/* =====================================================
+   ADMIN PANEL (Glassmorphism overlay)
+   ===================================================== */
 .admin-overlay {
-  display:none; position:fixed; inset:0; z-index:9000;
-  background:rgba(7,7,13,0.97); backdrop-filter:blur(24px);
-  overflow-y:auto; padding:30px 20px;
-  animation:fadeUp 0.3s ease-out;
+  display: none;
+  position: fixed; inset: 0; z-index: 20000;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  align-items: center; justify-content: center;
 }
-.admin-overlay.show { display:flex; flex-direction:column; align-items:center; }
-.admin-panel { max-width:460px; width:100%; margin-top:30px; }
+.admin-overlay.show { display: flex; }
+
+.admin-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+  border-radius: 24px;
+  padding: 36px 32px;
+  width: 90%; max-width: 460px;
+  animation: fadeInUp 0.4s ease both;
+}
+
 .admin-header {
-  display:flex; align-items:center; justify-content:space-between;
-  margin-bottom:28px; padding-bottom:16px;
-  border-bottom:1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
 }
-.admin-title { font-size:1.3rem; font-weight:800; color:var(--gold); }
-.admin-close {
-  background:none; border:none; color:var(--text-m); font-size:1.4rem;
-  cursor:pointer; padding:8px; border-radius:8px; transition:all 0.2s;
+.admin-header h2 {
+  font-size: 22px; font-weight: 800; color: var(--gold);
 }
-.admin-close:hover { color:var(--text); background:rgba(255,255,255,0.05); }
+#adminClose {
+  width: 32px; height: 32px;
+  background: var(--surface2); border: none; border-radius: 8px;
+  color: var(--text2); font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+#adminClose:hover { background: var(--surface); color: var(--text); }
+
 .stats-grid {
-  display:grid; grid-template-columns:1fr 1fr; gap:12px;
-  margin-bottom:20px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 20px;
 }
 .stat-card {
-  background:var(--surface); border:1px solid var(--border);
-  border-radius:var(--radius); padding:20px 16px; text-align:center;
-  transition:border-color 0.2s;
+  background: var(--surface2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 16px; text-align: center;
 }
-.stat-card:hover { border-color:rgba(201,168,76,0.2); }
-.stat-card.full { grid-column:1/-1; }
-.stat-num {
-  font-size:2rem; font-weight:900; color:var(--gold);
-  font-variant-numeric:tabular-nums; direction:ltr;
+.stat-card .stat-num {
+  font-size: 28px; font-weight: 900; color: var(--gold);
+  margin-bottom: 4px;
 }
-.stat-label {
-  font-size:0.82rem; color:var(--text-m); margin-top:6px; font-weight:500;
+.stat-card .stat-label {
+  font-size: 12px; color: var(--text2);
 }
-.stat-card.full .stat-num { font-size:2.6rem; }
+
 .admin-refresh {
-  display:block; width:100%; padding:12px; margin-top:4px;
-  background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.15);
-  border-radius:var(--radius); color:var(--gold); font-family:var(--font);
-  font-size:0.9rem; font-weight:600; cursor:pointer; transition:all 0.2s;
+  width: 100%; padding: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text2); font-family: var(--font); font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: 12px;
 }
-.admin-refresh:hover { background:rgba(201,168,76,0.15); }
+.admin-refresh:hover { background: var(--gold-dim); color: var(--gold); border-color: var(--gold); }
+
 .admin-note {
-  text-align:center; font-size:0.75rem; color:var(--text-d);
-  margin-top:18px; line-height:1.7;
+  font-size: 11px; color: var(--text3); text-align: center; line-height: 1.6;
 }
 .admin-domain {
-  margin-top:20px; padding:14px; border-radius:var(--radius);
-  background:rgba(201,168,76,0.05); border:1px solid rgba(201,168,76,0.1);
-  text-align:center; direction:ltr;
+  display: inline-block; padding: 2px 8px;
+  background: var(--gold-dim); color: var(--gold);
+  border-radius: 4px; font-weight: 600;
 }
-.admin-domain a {
-  color:var(--gold); text-decoration:none; font-size:0.85rem; font-weight:600;
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+  .hero-title { font-size: 28px; }
+  .hero { padding: 32px 20px 16px; }
+  .search-section { padding: 0 16px 16px; }
+  .results-section { padding: 0 16px 40px; }
+  .results-grid { grid-template-columns: 1fr; }
+  .header { padding: 10px 16px; }
+  .splash-card { padding: 36px 28px; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 24px; }
+  .hero-sub { font-size: 13px; }
+  .splash-title { font-size: 24px; }
+  .splash-card { padding: 32px 24px; width: 95%; }
+  .stats-grid { grid-template-columns: 1fr; }
 }
 </style>
+</head>
+<body>
 
+<!-- Film grain overlay -->
 <div class="grain"></div>
 
-<section class="hero">
-  <div class="hero-content">
-    <div class="logo-icon">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M4 4h2v2H4V4zm0 4h2v2H4V8zm0 4h2v2H4v-2zm0 4h2v2H4v-2zm14-12h2v2h-2V4zm0 4h2v2h-2V8zm0 4h2v2h-2v-2zm0 4h2v2h-2v-2zM8 2h8a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2z" fill="#07070d"/>
-        <circle cx="12" cy="12" r="3.5" stroke="#07070d" stroke-width="1.5" fill="none"/>
-        <circle cx="12" cy="12" r="1" fill="#07070d"/>
-      </svg>
+<!-- =====================================================
+     SPLASH / LOGIN PAGE
+     ===================================================== -->
+<div class="splash" id="splashPage">
+  <div class="splash-particles">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="splash-card">
+    <div class="splash-logo">
+      <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
     </div>
-    <h1>طرف الفيلم</h1>
-    <p class="sub">وصّف المشهد وأنا ألقى لك الفيلم</p>
+    <div class="splash-title">طرف الفيلم</div>
+    <div class="splash-sub">وصّف أي مشهد وبنقولك اسم الفيلم أو المسلسل 🎬</div>
+    <input type="text" class="splash-input" id="splashName" placeholder="اسمك (اختياري)" autocomplete="off" autofocus>
+    <button class="splash-btn" id="splashEnter">دخول</button>
+    <div class="splash-skip" id="splashSkip">تخطي ←</div>
   </div>
-</section>
+</div>
 
-<!-- Welcome / Onboarding -->
-<section class="welcome" id="welcomeSection">
-  <div class="welcome-inner">
-    <button class="welcome-close" id="welcomeClose" aria-label="إغلاق">✕</button>
-    <h2 class="welcome-title">👋 أهلاً فيك!</h2>
-    <p class="welcome-text">
-      <strong>طرف الفيلم</strong> هو محرك بحث ذكي يساعدك تلقى اسم أي فيلم من وصف المشهد اللي تتذكره.
-    </p>
-    <div class="welcome-steps">
-      <div class="welcome-step">
-        <span class="step-num">1</span>
-        <div>
-          <strong>وصّف المشهد</strong>
-          <p>اكتب أي شي تتذكره — مشهد، شخصية، حدث، حتى لو بالعامية</p>
-        </div>
+<!-- =====================================================
+     APP
+     ===================================================== -->
+<div class="app">
+
+  <!-- Sticky Header -->
+  <header class="header">
+    <div class="header-right">
+      <div class="header-logo">
+        <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
       </div>
-      <div class="welcome-step">
-        <span class="step-num">2</span>
-        <div>
-          <strong>شفت مقطع وما عرفت الفيلم؟</strong>
-          <p>سواء بتيك توك أو يوتيوب أو انستا أو أي مكان — وصّف اللي شفته وأنا ألقاه لك</p>
-        </div>
-      </div>
-      <div class="welcome-step">
-        <span class="step-num">3</span>
-        <div>
-          <strong>اعرف الفيلم</strong>
-          <p>يطلع لك اسم الفيلم، تقييمه، نوعه، ووين تقدر تشاهده</p>
-        </div>
-      </div>
+      <span class="header-brand">طرف الفيلم</span>
     </div>
-    <button class="welcome-start" id="welcomeStart">يلا نبدأ! 🎬</button>
-  </div>
-</section>
+    <div class="header-left">
+      <span class="user-greeting" id="userGreeting"></span>
+      <button class="theme-toggle" id="themeToggle" title="تغيير الثيم">🌙</button>
+    </div>
+  </header>
 
-<section class="search-wrap">
-  <div class="search-box">
-    <input type="text" id="q" placeholder="وصّف المشهد اللي تتذكره..." autocomplete="off" autofocus>
-    <button class="search-btn" id="searchBtn" aria-label="بحث">
-      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-    </button>
-  </div>
+  <!-- Hero -->
+  <section class="hero">
+    <h1 class="hero-title">وصّف المشهد وبنقولك وش الفيلم 🎬</h1>
+    <p class="hero-sub">اكتب وصف المشهد اللي تتذكره — بالسعودي، بالمصري، أو بالإنجليزي — وبنطلع لك اسم الفيلم أو المسلسل</p>
+  </section>
 
-  <!-- clip hint -->
-  <div class="clip-hint">
-    <span class="clip-icon">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-    </span>
-    شفت مقطع ومو عارف اسم الفيلم؟ وصّف اللي شفته وأنا ألقاه لك!
-  </div>
+  <!-- Search -->
+  <section class="search-section">
+    <div class="search-wrap">
+      <input type="text" id="q" class="search-box" placeholder="واحد يتفادى الرصاص بالسلوموشن..." autocomplete="off" autofocus>
+      <button id="searchBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    </div>
+    <div class="clip-hint">🎬 وصّف المشهد بأي لهجة وبنلقاه لك</div>
+    <div class="chips">
+      <button class="chip" data-q="واحد يتفادى الرصاص بالسلوموشن">🔫 رصاص سلوموشن</button>
+      <button class="chip" data-q="سفينة كبيرة تغرق">🚢 سفينة تغرق</button>
+      <button class="chip" data-q="ولد لحاله بالبيت وفيه حرامية">🏠 ولد وحرامية</button>
+      <button class="chip" data-q="روبوت من المستقبل">🤖 روبوت من المستقبل</button>
+      <button class="chip" data-q="مدرس كيمياء يصنع مخدرات">🧪 مدرس كيمياء</button>
+      <button class="chip" data-q="أشياء غريبة تصير بالبلدة">👻 أشياء غريبة</button>
+    </div>
+  </section>
 
-  <div class="chips">
-    <button class="chip" data-q="واحد يتفادى الرصاص بالسلوموشن">🎬 يتفادى الرصاص</button>
-    <button class="chip" data-q="سفينة كبيرة تغرق وفيه واحد وحده على لوح خشب">🚢 سفينة تغرق</button>
-    <button class="chip" data-q="ديناصور يطارد ناس في جزيرة">🦕 ديناصور بجزيرة</button>
-    <button class="chip" data-q="شفت مقطع واحد عالق على المريخ لحاله يزرع بطاطس">🚀 مقطع — عالق على المريخ</button>
-    <button class="chip" data-q="وحش أخضر كبير يتحول لما يعصب">💚 وحش يعصب</button>
-    <button class="chip" data-q="شفت مقطع واحد يرقص على درج بمكياج مهرج">🤡 مقطع — مهرج على الدرج</button>
-  </div>
-</section>
-
-<section class="results-section">
-  <div class="results-header" id="resHeader">
-    <h2>النتايج</h2>
-    <span class="count" id="resCount"></span>
-  </div>
-  <div class="results-grid" id="resGrid"></div>
-  <div class="no-results" id="noRes">
-    <div class="empty-state">
-      <div class="empty-icon">
-        <svg viewBox="0 0 24 24" fill="var(--text)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
-      </div>
+  <!-- Results -->
+  <section class="results-section">
+    <div class="results-header" id="resHeader">
+      <h2>النتائج</h2>
+      <span id="resCount"></span>
+    </div>
+    <div class="results-grid" id="resGrid"></div>
+    <div id="noRes">
       <h3>ما لقينا شي 😕</h3>
-      <p>جرّب تغيّر الوصف أو تضيف تفاصيل ثانية عن المشهد</p>
+      <p>جرب توصف المشهد بطريقة ثانية أو بتفاصيل أكثر</p>
     </div>
-  </div>
-
-  <div id="defaultState">
-    <div class="empty-state">
-      <div class="empty-icon">
-        <svg viewBox="0 0 24 24" fill="var(--text)"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
-      </div>
-      <h3>وصّف المشهد 🎬</h3>
-      <p>اكتب أي شي تتذكره من الفيلم — مشهد، شخصية، حدث — وأنا أدوّر لك عليه</p>
+    <div id="defaultState">
+      <p>🍿 اكتب وصف مشهد فوق وشوف السحر</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="footer">
-  طرف الفيلم — محرك بحث أفلام بوصف المشاهد
-</footer>
+  <!-- Footer -->
+  <footer class="footer">
+    طرف الفيلم — صُنع بـ ❤️
+  </footer>
 
-<!-- Admin Panel -->
+</div>
+
+<!-- =====================================================
+     ADMIN PANEL
+     ===================================================== -->
 <div class="admin-overlay" id="adminPanel">
-  <div class="admin-panel">
+  <div class="admin-card">
     <div class="admin-header">
-      <span class="admin-title">🛡️ لوحة الإدارة</span>
-      <button class="admin-close" id="adminClose" aria-label="إغلاق">✕</button>
+      <h2>🎛️ لوحة الأدمن</h2>
+      <button id="adminClose">✕</button>
     </div>
     <div class="stats-grid">
-      <div class="stat-card full">
+      <div class="stat-card">
         <div class="stat-num" id="statVisits">—</div>
-        <div class="stat-label">👁️ إجمالي الزيارات</div>
+        <div class="stat-label">👁️ الزيارات</div>
       </div>
       <div class="stat-card">
         <div class="stat-num" id="statMovies">—</div>
-        <div class="stat-label">🎬 أفلام بالقاعدة</div>
+        <div class="stat-label">🎬 الأفلام</div>
       </div>
       <div class="stat-card">
         <div class="stat-num" id="statSeries">—</div>
-        <div class="stat-label">📺 مسلسلات بالقاعدة</div>
+        <div class="stat-label">📺 المسلسلات</div>
       </div>
       <div class="stat-card">
-        <div class="stat-num" id="statAI">3</div>
-        <div class="stat-label">🧠 محركات ذكاء اصطناعي</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-num" id="statTotal">—</div>
-        <div class="stat-label">🌍 يعرف كل أفلام العالم</div>
+        <div class="stat-num" id="statTotal">∞</div>
+        <div class="stat-label">🧠 المعرفة الكلية</div>
       </div>
     </div>
     <button class="admin-refresh" id="adminRefresh">🔄 تحديث الإحصائيات</button>
     <div class="admin-note">
-      اكتب <strong>ادمن</strong> في البحث عشان تفتح هالصفحة<br>
-      العداد يزيد تلقائياً مع كل زائر جديد
+      الدومين: <span class="admin-domain">taraf-alfilm.is-a.dev</span><br>
+      اكتب <strong>ادمن</strong> في البحث لفتح هالصفحة
     </div>
   </div>
 </div>
 
 <script>
 // =====================================================
-// MOVIE DATABASE — scene-searchable film catalog
+// MOVIE DATABASE (112 entries)
 // =====================================================
 const DB = [
-{id:1,t:"The Matrix",i:"/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",a:"ماتريكس",y:1999,r:8.7,g:["خيال علمي","أكشن"],p:["netflix","prime"],
-s:["واحد يتفادى الرصاص","يوقف الرصاص بيده","حبة حمرا حبة زرقا","العالم كله وهم","bullet dodge slow motion","red pill blue pill","عميل بنظارات سودا","كنق فو","يطير","مورفيوس","نيو","simulation","machines","هاكر","كود أخضر","يتعلم كنق فو بثواني","عالم افتراضي"],
-o:"هاكر يكتشف إن العالم اللي يعيش فيه كله برنامج كمبيوتر، ولازم يحرر البشرية من سيطرة الآلات"},
+{id:1,t:"The Matrix",i:"/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",a:"ماتركس",y:1999,r:8.7,g:["أكشن","خيال علمي"],p:["prime"],
+s:["يتفادى الرصاص","رصاص بطيء","سلوموشن","bullet dodge slow motion","حبة زرقاء وحمراء","عالم وهمي","يطير","يوقف الرصاص","bullet time","أسود وأخضر","نيو","مورفيوس","عميل سميث"],
+o:"هاكر يكتشف إن العالم كله برنامج كمبيوتر ويبدأ يقاتل الآلات اللي تتحكم بالبشر"},
 
-{id:2,t:"Inception",i:"/ljsZTbVsrQSqZgWeep2B1QiDKuh.jpg",a:"استهلال",y:2010,r:8.8,g:["خيال علمي","أكشن"],p:["netflix","prime"],
-s:["حلم جوا حلم","المدينة تنطوي على نفسها","dream within dream","spinning top","الممر يدور","نحلة دوارة","city folding","zero gravity","ثلج","ليوناردو","يزرعون فكرة بالحلم","طوطم","كيك","يسرقون أفكار","limbo"],
-o:"لص يدخل أحلام الناس عشان يزرع فكرة في عقل رجل أعمال، لكن أحلامه هو تطارده"},
+{id:2,t:"Titanic",i:"/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",a:"تايتنك",y:1997,r:7.9,g:["رومانسي","دراما"],p:["disney"],
+s:["سفينة كبيرة تغرق","سفينة ضخمة","جبل جليد","بنت وولد على السفينة","يرسمها","فيلم السفينة","i'm the king of the world","لوح خشب","غرق","رومانسية","rose","jack","الباخرة","يمسك يدها"],
+o:"قصة حب بين شاب فقير وبنت غنية على متن سفينة تايتنك اللي غرقت"},
 
-{id:3,t:"Titanic",i:"/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",a:"تايتنك",y:1997,r:7.9,g:["دراما","رومانسي"],p:["disney","prime"],
-s:["سفينة كبيرة تغرق","واحد وحده على لوح خشب","يرسمها وهي عريانة","jack rose","فتح ذراعيها على المقدمة","جبل جليد","iceberg","ship sinking","door floating","رومانسي على سفينة","قلادة الماس","ليوناردو","كيت وينسلت","أوركسترا تعزف والسفينة تغرق","never let go"],
-o:"قصة حب بين شاب فقير وبنت غنية على متن سفينة تايتنك اللي غرقت سنة 1912"},
+{id:3,t:"The Exorcist",i:"/5x0CeVHhBWJme0MBaM2ksK4r3fH.jpg",a:"طارد الأرواح",y:1973,r:8.1,g:["رعب"],p:["prime"],
+s:["بنت راسها يلف","تطلع دم","شيطان","كاهن","exorcism","بنت ممسوسة","تمشي على الحيط","صليب","يطرد الجن","راهب","رعب","سلالم","صوت غريب"],
+o:"بنت صغيرة يتلبسها شيطان وأمها تجيب كاهن يحاول يطرد الروح الشريرة"},
 
-{id:4,t:"The Shawshank Redemption",i:"/9cjIGRnKoRKg6Pibyb2YhORUy9J.jpg",a:"الخلاص من شاوشانك",y:1994,r:9.3,g:["دراما"],p:["netflix"],
-s:["يهرب من السجن عبر نفق","مطر والسجين يرفع يديه","سجين بريء","حفر نفق ورا بوستر","prison escape tunnel","poster","rain freedom","بنكر","مورغان فريمان","أندي","أمل","سجن","حفر بملعقة","يبني مكتبة بالسجن"],
-o:"محاسب يُسجن ظلم بتهمة قتل زوجته، ويخطط لهروب ذكي على مدى عشرين سنة"},
+{id:4,t:"The Terminator",i:"/qvktm0BHcnmDisNn3MTniBvVfEz.jpg",a:"المدمر",y:1984,r:8.0,g:["أكشن","خيال علمي"],p:["prime"],
+s:["روبوت من المستقبل","i'll be back","آلة على شكل إنسان","عين حمراء","يطارد بنت","شوارزنيغر","قاتل آلي","سفر عبر الزمن","يحميها","مصنع","هيكل معدني"],
+o:"روبوت قاتل ينرسل من المستقبل عشان يقتل أم قائد المقاومة البشرية"},
 
-{id:5,t:"Forrest Gump",i:"/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",a:"فورست غامب",y:1994,r:8.8,g:["دراما","كوميدي"],p:["netflix","prime"],
-s:["واحد يركض ما يوقف","الحياة مثل علبة شوكولاتة","life is like a box of chocolates","run forrest run","يجلس على كرسي ويحكي","حرب فيتنام","بينق بونق","توم هانكس","جمبري","شركة أبل","عبقري غبي","يركض عبر أمريكا"],
-o:"رجل بسيط بذكاء محدود يعيش أحداث تاريخية كبيرة ويأثر في حياة كل من حوله"},
+{id:5,t:"Home Alone",i:"/9wSbe4CwObgWQ6KGQwA6cl07dJg.jpg",a:"وحيد في المنزل",y:1990,r:7.4,g:["كوميدي","عائلي"],p:["disney"],
+s:["ولد لحاله بالبيت","حرامية","مصايد","عيد الميلاد","كيفن","أهله نسوه","فخاخ","لصوص أغبياء","بيت كبير","ولد ذكي","paint cans"],
+o:"عائلة تنسى ولدها الصغير بالبيت وهو يواجه حرامية بمصايد ذكية"},
 
-{id:6,t:"Jurassic Park",i:"/oU7Oez2kVBn2DnGqC1bM1as7MBx.jpg",a:"الحديقة الجوراسية",y:1993,r:8.2,g:["خيال علمي","مغامرة"],p:["netflix","prime"],
-s:["ديناصور يطارد ناس","تي ركس","رابتور بالمطبخ","حديقة ديناصورات","t-rex","raptor kitchen","dinosaur","جزيرة","الماء يهتز بالكوب","DNA","حشرة بالعنبر","سياج كهربائي","أطفال يهربون من ديناصورات"],
-o:"عالم يستنسخ ديناصورات في جزيرة ويفتحها كحديقة، لكن الديناصورات تخرج عن السيطرة"},
+{id:6,t:"Alien",i:"/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",a:"الكائن الفضائي",y:1979,r:8.5,g:["رعب","خيال علمي"],p:["disney"],
+s:["مخلوق يطلع من صدره","فضاء","سفينة فضائية","يطلع من البطن","وحش فضائي","chestburster","ريبلي","طاقم سفينة","دم حمضي","بيض","facehugger"],
+o:"طاقم سفينة فضائية يواجه مخلوق فضائي مرعب يصطادهم واحد واحد"},
 
-{id:7,t:"The Dark Knight",i:"/qJ2tW6WMUDux911BTUgME1O9Rri.jpg",a:"فارس الظلام",y:2008,r:9.0,g:["أكشن","جريمة"],p:["netflix","prime"],
-s:["جوكر يحرق فلوس","ممرضة جوكر","يقلب الشاحنة","joker","why so serious","nurse joker","truck flip","هارفي دنت","وجهه محترق","عملة","باتمان","خفاش","يختفي وقت الكلام","dark knight","حيلة سحرية بالقلم","let's put a smile on that face"],
-o:"باتمان يواجه الجوكر، مجرم فوضوي يبي يثبت إن أي شخص ممكن ينزل لمستواه"},
+{id:7,t:"Back to the Future",i:"/7lyBcpYB0Qt8gYhXYaXhbWwtyQe.jpg",a:"العودة إلى المستقبل",y:1985,r:8.5,g:["خيال علمي","مغامرة"],p:["prime"],
+s:["سيارة تسافر بالزمن","سيارة تطير","DeLorean","1.21 جيجاوات","يرجع للماضي","دكتور","88 ميل","flux capacitor","أمه تحبه","عداد الزمن","ماكفلاي"],
+o:"مراهق يسافر بالزمن بسيارة معدلة ولازم يرجع أبوه وأمه لبعض عشان يضمن وجوده"},
 
-{id:8,t:"Interstellar",i:"/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",a:"بين النجوم",y:2014,r:8.7,g:["خيال علمي","دراما"],p:["prime"],
-s:["ثقب أسود","رف كتب","الوقت يمشي ببطء","black hole","bookshelf","time dilation","كوكب ماء موجة كبيرة","ماثيو ماكونهي","يبكي يشوف عياله كبروا","فضاء","murph","ناسا","يسافرون عبر ثقب دودي","wormhole","أرض تموت","غبار"],
-o:"مزارع يسافر عبر الفضاء عشان يلقى كوكب جديد للبشرية، لكن الوقت يمر مختلف"},
+{id:8,t:"A Quiet Place",i:"/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",a:"مكان هادئ",y:2018,r:7.5,g:["رعب","خيال علمي"],p:["prime"],
+s:["عائلة ما يقدرون يتكلمون","وحوش تسمع الصوت","صمت","مخلوقات تهاجم بالصوت","يمشون حفاة","إشارات","لغة إشارة","رمل","بنت طرشاء","مزرعة","يولدون بصمت"],
+o:"عائلة تعيش بصمت تام لأن فيه مخلوقات تصطاد أي شي يصدر صوت"},
 
-{id:9,t:"The Lion King",i:"/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",a:"الأسد الملك",y:1994,r:8.5,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["أسد صغير أبوه يموت","هاكونا ماتاتا","سيمبا","موفاسا يطيح من الجبل","سكار","خنزير وسرقاط","circle of life","يرفع الأسد الصغير","rafiki","حيوانات أفريقيا","عمه يقتل أبوه","يرجع ياخذ حقه"],
-o:"أسد صغير يهرب بعد ما عمه يقتل أبوه، ويكبر ويرجع ياخذ المملكة"},
+{id:9,t:"Kung Fu Panda",i:"/wWt4JYXTg5Wr4gJsLPJ6zditJri.jpg",a:"كونغ فو باندا",y:2008,r:7.6,g:["أنيميشن","كوميدي"],p:["netflix"],
+s:["باندا سمين","يتعلم كنق فو","دب باندا","panda kung fu","سلحفاة حكيمة","نودلز","محارب التنين","تاي لونغ","أوقواي","master shifu","skadoosh"],
+o:"باندا سمين كسول ينختار بالغلط كمحارب التنين ولازم يتعلم الكونغ فو"},
 
-{id:10,t:"Fight Club",i:"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",a:"نادي القتال",y:1999,r:8.8,g:["دراما","إثارة"],p:["prime"],
-s:["القاعدة الأولى لا تتكلم عن نادي القتال","first rule","يضرب نفسه","صابون","brad pitt","شخصية مزدوجة","split personality","tyler durden","تفجير مباني","أرق","soap","project mayhem","تخيل نفسك شخص ثاني"],
-o:"موظف يعاني من الأرق يقابل بائع صابون غامض ويأسسون نادي قتال سري"},
+{id:10,t:"The Truman Show",i:"/vuza0WM7LX0me8gmv1UXRGtSwsA.jpg",a:"عرض ترومان",y:1998,r:8.2,g:["دراما","كوميدي"],p:["prime"],
+s:["واحد يكتشف حياته كلها برنامج","حياته كلها تلفزيون","كاميرات مخفية","عالم مصنوع","يكتشف الحقيقة","ترومان","كل شي مزيف","يحاول يهرب","بحر","جدار السماء"],
+o:"رجل يكتشف إن حياته كلها برنامج تلفزيون حقيقي والكل حوله ممثلين"},
 
-{id:11,t:"Avengers: Endgame",i:"/or06FN3Dka5tukK1e9sl16pB3iy.jpg",a:"المنتقمون: نهاية اللعبة",y:2019,r:8.4,g:["أكشن","خيال علمي"],p:["disney"],
-s:["ثانوس يمحي نص الكون","portals","أبطال خارقين","avengers assemble","iron man يضحي","snap","حجارة اللانهاية","سفر عبر الزمن","كابتن أمريكا يرفع المطرقة","I am iron man","يرجعون اللي راحوا","infinity stones"],
-o:"الأبطال الخارقين يسافرون عبر الزمن عشان يرجعون نص سكان الكون اللي ثانوس محاهم"},
+{id:11,t:"Inception",i:"/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",a:"استهلال",y:2010,r:8.8,g:["خيال علمي","أكشن"],p:["prime"],
+s:["حلم داخل حلم","يدخل أحلام الناس","dream within dream","inception","نحلة","يزرع فكرة","الطابق","totem","مدينة تنطوي","ليوناردو","كوب"],
+o:"لص محترف يدخل أحلام الناس وينرسل بمهمة مستحيلة: يزرع فكرة بعقل رجل أعمال"},
 
-{id:12,t:"John Wick",i:"/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg",a:"جون ويك",y:2014,r:7.4,g:["أكشن","إثارة"],p:["prime","netflix"],
-s:["يقتلون كلبه","قاتل محترف","قلم رصاص","pencil kill","بالبدلة","dog","السلاح والكلب","خارج عن التقاعد","فندق القتلة","continental","عملات ذهبية","كيانو ريفز","يقتل الكل عشان كلب"],
-o:"قاتل محترف متقاعد يرجع للانتقام بعد ما يقتلون كلبه اللي كان آخر هدية من زوجته"},
+{id:12,t:"Interstellar",i:"/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",a:"بين النجوم",y:2014,r:8.7,g:["خيال علمي","دراما"],p:["prime"],
+s:["يسافر عبر الفضاء","ثقب أسود","black hole","كوكب ماء","بنته تكبر وهو يظل شاب","خامس بعد","رسالة من المستقبل","مورف","ناسا","كوبر","الوقت يختلف","كتب تطيح","الجاذبية"],
+o:"رائد فضاء يترك بنته ويسافر عبر ثقب أسود عشان ينقذ البشرية من الانقراض"},
 
-{id:13,t:"The Exorcist",i:"/5x0CeVHRBBhQ1BfMB1FfGMSOQPH.jpg",a:"طارد الأرواح",y:1973,r:8.1,g:["رعب"],p:["prime"],
-s:["بنت راسها يلف","ملبوسة","exorcist","head spinning","possessed girl","كاهن","شيطان","أخضر تستفرغ","سرير يتحرك","درج","صوت خشن","يخرجون الشيطان منها","أم وبنتها"],
-o:"أم تستعين بكاهن عشان يطرد روح شريرة سيطرت على بنتها الصغيرة"},
+{id:13,t:"The Shawshank Redemption",i:"/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",a:"الخلاص من شاوشانك",y:1994,r:9.3,g:["دراما"],p:["prime"],
+s:["سجن","يهرب من السجن","حفر نفق","ملصق على الحيط","مطر","يزحف بالمجاري","سجين بريء","أمل","ريد","آندي","ملصق","يحفر بالملعقة","banker in prison"],
+o:"محاسب بريء ينسجن ظلم ويخطط لهروب عبقري على مدى سنين"},
 
-{id:14,t:"Jaws",i:"/lOSdUkGQmbAl5JQ3QoHqBZUbZhC.jpg",a:"الفك المفترس",y:1975,r:8.0,g:["إثارة","رعب"],p:["prime"],
-s:["قرش كبير","سمكة كبيرة","shark","يهاجم الناس على البحر","we're gonna need a bigger boat","صياد","شاطئ","أسنان","يغلقون الشاطئ","سباحة","قرش أبيض"],
-o:"قرش ضخم يهاجم شاطئ ومجموعة رجال يطاردونه في البحر"},
+{id:14,t:"The Dark Knight",i:"/qJ2tW6WMUDux911BTUgME1jczWj.jpg",a:"فارس الظلام",y:2008,r:9.0,g:["أكشن","جريمة"],p:["prime"],
+s:["جوكر","باتمان","وجه محروق","يحرق فلوس","مهرج","why so serious","خطة","يقلب عملة","هارفي دنت","مستشفى ينفجر","قلم رصاص","dark knight"],
+o:"باتمان يواجه الجوكر المجنون اللي يبي يثبت إن أي شخص ممكن يصير شرير"},
 
-{id:15,t:"E.T. the Extra-Terrestrial",i:"/an0NKnH3JWMiNrECzMNRKYsucVB.jpg",a:"إي تي",y:1982,r:7.9,g:["خيال علمي","مغامرة"],p:["prime"],
-s:["مخلوق فضائي صغير","سيكل يطير","phone home","أصبعه يضوي","طفل يخبي مخلوق","bicycle flying","moon","إي تي","سبيلبرغ","مخلوق بالخزانة","يبي يرجع لبيته"],
-o:"طفل يلقى مخلوق فضائي ضائع ويساعده يرجع لكوكبه"},
+{id:15,t:"Forrest Gump",i:"/arw2vcBveWOVZr6pxd9XTd1TdID.jpg",a:"فورست غامب",y:1994,r:8.8,g:["دراما","رومانسي"],p:["prime","netflix"],
+s:["يركض ما يوقف","شوكولاتة","life is like a box of chocolates","ريشة","حرب فيتنام","بنق بونق","غبي لكن محظوظ","يقابل الرئيس","جمبري","run forrest run"],
+o:"رجل بسيط بذكاء محدود يعيش أحداث تاريخية مهمة بالصدفة ويأثر بحياة الكثير"},
 
-{id:16,t:"Star Wars: A New Hope",i:"/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",a:"حرب النجوم",y:1977,r:8.6,g:["خيال علمي","مغامرة"],p:["disney"],
-s:["سيف ضوئي","lightsaber","darth vader","النجمة السوداء تنفجر","death star","القوة معك","may the force be with you","لوك","هان سولو","الأميرة ليا","يودا","r2d2","chewbacca","فضاء","مقاتلات","I am your father"],
-o:"مزارع شاب يكتشف إن عنده قوة خارقة ويقاتل الإمبراطورية الشريرة في الفضاء"},
+{id:16,t:"Jurassic Park",i:"/oU7Oez2kVbMj67IGSY6EG6VRNIK.jpg",a:"الحديقة الجوراسية",y:1993,r:8.2,g:["خيال علمي","مغامرة"],p:["prime"],
+s:["ديناصورات","حديقة ديناصورات","تي ركس","فيلوسيرابتور","يركضون من الديناصور","كأس ماء يهتز","DNA","حمض نووي","جزيرة","سياج كهربائي","مطبخ","أطفال يهربون"],
+o:"عالم يستنسخ ديناصورات بجزيرة وتخرج عن السيطرة وتبدأ تهاجم الزوار"},
 
-{id:17,t:"Back to the Future",i:"/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",a:"العودة إلى المستقبل",y:1985,r:8.5,g:["خيال علمي","مغامرة"],p:["netflix","prime"],
-s:["سيارة تسافر بالزمن","88 ميل بالساعة","DeLorean","time travel","doc brown","يرجع للماضي ويقابل أمه وأبوه","مارتي ماكفلاي","عالم مجنون","ساعة البرج","flux capacitor","يختفي من الصورة","سيارة ديلوريان"],
-o:"مراهق يسافر بالزمن لسنة 1955 بالغلط ولازم يرجع أمه وأبوه مع بعض عشان يولد"},
+{id:17,t:"The Lion King",i:"/sKCr78MXSLixwmZ8DyJLrpMsd15.jpg",a:"الأسد الملك",y:1994,r:8.5,g:["أنيميشن","دراما"],p:["disney"],
+s:["أسد صغير","أبوه يموت","عمه يقتل أبوه","هاكونا ماتاتا","سيمبا","سكار","موفاسا","حيوانات أفريقيا","يرجع يحكم","circle of life","خنزير وسرقاط"],
+o:"أسد صغير يهرب بعد ما عمه يقتل أبوه ويرجع كبير يسترد مملكته"},
 
-{id:18,t:"The Godfather",i:"/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",a:"العراب",y:1972,r:9.2,g:["جريمة","دراما"],p:["prime"],
-s:["رأس حصان بالسرير","horse head","عرض ما يقدر يرفضه","مافيا","don corleone","مارلون براندو","عائلة كورليوني","إيطالي","godfather","العراب","قط","جنازة","مايكل","عرس","يقبل اليد"],
-o:"رئيس عائلة مافيا يحاول يحمي إمبراطوريته ويورثها لابنه اللي ما كان يبي هالحياة"},
+{id:18,t:"Gladiator",i:"/ty8TGRuvJLPUmAR1H1nRIsgLbsV.jpg",a:"المصارع",y:2000,r:8.5,g:["أكشن","دراما"],p:["prime"],
+s:["مصارع روماني","حلبة","كولوسيوم","يقاتل أسود","ملك يقتل عائلته","are you not entertained","روما","عبد","انتقام","ماكسيموس","قيصر"],
+o:"جنرال روماني ينباع كعبد ويصير مصارع عشان ينتقم من الإمبراطور اللي قتل عائلته"},
 
-{id:19,t:"Pulp Fiction",i:"/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",a:"خيال مبتذل",y:1994,r:8.9,g:["جريمة","دراما"],p:["netflix","prime"],
-s:["رقص ترافولتا","شنطة تضوي","إبرة أدرينالين بالقلب","what does marsellus wallace look like","royale with cheese","dance","briefcase glows","adrenaline shot","قتلة بالبدلة","ساموال جاكسون","يقرأ من الإنجيل قبل ما يقتل","كوينتن تارنتينو"],
-o:"قصص متشابكة عن قتلة ولصوص وملاكم في لوس أنجلوس"},
+{id:19,t:"The Conjuring",i:"/wVYREutTvI2tmxr6ujrHT704wGF.jpg",a:"الشعوذة",y:2013,r:7.5,g:["رعب"],p:["netflix"],
+s:["بيت مسكون","عائلة تنتقل لبيت قديم","ساعة تقف","قبو","لعبة أنابيل","محققين خوارق","وارن","شجرة","كفوف","يصفقون","أرواح شريرة","صليب"],
+o:"عائلة تنتقل لبيت ريفي وتكتشف إنه مسكون بأرواح شريرة فيستعينون بمحققين خوارق"},
 
-{id:20,t:"The Sixth Sense",i:"/4AfSDjsOvaUhNaGt5MBiTe39fjz.jpg",a:"الحاسة السادسة",y:1999,r:8.1,g:["إثارة","دراما"],p:["prime","disney"],
-s:["أشوف ناس ميتين","I see dead people","طفل يشوف أرواح","دكتور نفسي","twist ending","بروس ويليس","الدكتور طلع ميت","نهاية مفاجئة","ولد خايف","أشباح"],
-o:"طبيب نفسي يعالج طفل يقول إنه يشوف أرواح الموتى، والنهاية تقلب كل شي"},
+{id:20,t:"Finding Nemo",i:"/eHuGQ10FUzYsyA8bGJOS4JCjITi.jpg",a:"البحث عن نيمو",y:2003,r:8.2,g:["أنيميشن","مغامرة"],p:["disney"],
+s:["سمكة صغيرة ضايعة","أبوه يدور عليه","حوض سمك","سلحفاة","قرش","just keep swimming","دوري","مارلين","حبار","أخطبوط","بحر","شعاب مرجانية"],
+o:"سمكة أب تعبر المحيط كله عشان تلقى ابنها نيمو اللي انخطف وانحط بحوض سمك"},
 
-{id:21,t:"Home Alone",i:"/onTSipZ8R3bliBdKfPtsDuHTdlL.jpg",a:"وحيد في المنزل",y:1990,r:7.7,g:["كوميدي","عائلي"],p:["disney"],
-s:["ولد لحاله بالبيت","فخاخ للحرامية","حرامية أغبياء","مصائد","kevin","كيفن","عيد الميلاد","أهله نسوه وسافروا","ألم","مكواة على الوجه","طابة على الدرج","حبل","wet bandits"],
-o:"ولد صغير أهله ينسونه بالبيت ويسافرون، ويواجه حراميين بمصائد مضحكة"},
+{id:21,t:"Avengers: Endgame",i:"/or06FN3Dkaa3GibNFmTmsWgVX5e.jpg",a:"المنتقمون: نهاية اللعبة",y:2019,r:8.4,g:["أكشن","خيال علمي"],p:["disney"],
+s:["يسافرون بالزمن عشان يرجعون الناس","ثانوس","قفاز","أحجار","snap","iron man يموت","أنا حديد","i am iron man","avengers assemble","كابتن أمريكا يرفع المطرقة","يختفون","نص الكون يختفي"],
+o:"الأبطال الخارقين يسافرون بالزمن عشان يرجعون نص سكان الكون اللي اختفوا"},
 
-{id:22,t:"Finding Nemo",i:"/eHuGQ10FUzJ1cGo2jP3KonaeS8K.jpg",a:"البحث عن نيمو",y:2003,r:8.2,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["سمكة مهرج","just keep swimming","سمكة ضايعة","أبو يدور على ابنه","دوري","حوض سمك","سلحفاة بالتيار","قرش نباتي","أبو نيمو","سمكة صغيرة","أسترالي","fish are friends not food"],
-o:"سمكة أب يعبر المحيط عشان يلقى ابنه اللي انخطف وانحط بحوض سمك"},
+{id:22,t:"Toy Story",i:"/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",a:"حكاية لعبة",y:1995,r:8.3,g:["أنيميشن","كوميدي"],p:["disney"],
+s:["ألعاب تتحرك لما البشر يطلعون","رائد فضاء وكاوبوي","وودي","باز","to infinity and beyond","لعبة غيرانة","أندي","سيد","ألعاب حية"],
+o:"لعبة كاوبوي تغار لما صاحبها يجيب لعبة رائد فضاء جديدة"},
 
-{id:23,t:"Up",i:"/vpbaStTMt8qqXaEgnOR2EE4DNsF.jpg",a:"أب",y:2009,r:8.3,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["بيت يطير ببالونات","عجوز","house balloons fly","شيخ كبير وولد صغير","كلب يتكلم","طائر كبير ملون","مغامرة","بداية حزينة","زوجته ماتت","carl","كارل","scout","ألبوم صور"],
-o:"عجوز يربط بيته ببالونات ويطير عشان يحقق حلم زوجته المتوفية"},
+{id:23,t:"The Godfather",i:"/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",a:"العراب",y:1972,r:9.2,g:["جريمة","دراما"],p:["prime"],
+s:["مافيا","عائلة إيطالية","عرض ما يقدر يرفضه","حصان بالسرير","offer he can't refuse","كورليوني","دون","عراب","عرس","كنيسة","بندقية","مايكل"],
+o:"قصة عائلة مافيا إيطالية وصراعاتها على السلطة والجريمة المنظمة بأمريكا"},
 
-{id:24,t:"WALL-E",i:"/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",a:"وول-إي",y:2008,r:8.4,g:["أنيميشن","خيال علمي"],p:["disney"],
-s:["روبوت وحيد","أرض كلها زبالة","robot love","trash earth","روبوت وروبوتة","eve","حب روبوتات","الناس سمنوا وعلى كراسي","فضاء","نبتة صغيرة","يجمع زبالة","hello dolly"],
-o:"روبوت وحيد ينظف الأرض من الزبالة يلقى نبتة ويقع بحب روبوت ثاني"},
+{id:24,t:"Fight Club",i:"/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",a:"نادي القتال",y:1999,r:8.8,g:["دراما","إثارة"],p:["prime"],
+s:["نادي قتال سري","لا تتكلم عن نادي القتال","first rule","تايلر ديردن","صابون","يضرب نفسه","شخصية مزدوجة","يفجر مباني","مشروع فوضى","أرق"],
+o:"موظف يعاني من الأرق يأسس نادي قتال سري مع تايلر ديردن الغامض"},
 
-{id:25,t:"Coco",i:"/gGEsBPAijhVUFoiNpgZXqRVWJt2.jpg",a:"كوكو",y:2017,r:8.4,g:["أنيميشن","موسيقي"],p:["disney"],
-s:["عالم الأموات","يوم الموتى","ولد يعزف قيتار","remember me","هياكل عظمية ملونة","ميقل","مكسيكي","جد","ماما كوكو","land of the dead","dia de muertos","أزهار برتقالية","جسر بتلات"],
-o:"ولد مكسيكي ينتقل لعالم الأموات ويكتشف سر عائلته الموسيقي"},
+{id:25,t:"The Sixth Sense",i:"/fIssD3w3SvIhPPmVo4WMgZDVLID.jpg",a:"الحاسة السادسة",y:1999,r:8.1,g:["رعب","دراما"],p:["prime","disney"],
+s:["ولد يشوف ناس ميتين","i see dead people","طبيب نفسي","أموات","أشباح","نهاية صادمة","ولد خايف","بروس ويليس","تويست"],
+o:"ولد صغير يشوف الأموات وطبيب نفسي يحاول يساعده ويكتشف سر صادم"},
 
-{id:26,t:"Frozen",i:"/kgwjIb2JDHRhNk7c97ZnIR2KDSF.jpg",a:"ملكة الثلج",y:2013,r:7.4,g:["أنيميشن","موسيقي"],p:["disney"],
-s:["قوة الجليد","let it go","إلسا","آنا","ثلج","أوقفوا الصيف","رجل ثلج يتكلم","أولاف","أختين","قصر جليد","ملكة","سحر","يتحول كلشي ثلج"],
-o:"أميرة عندها قوة تحول كل شي لجليد، وأختها تحاول تنقذها وترجع الصيف"},
+{id:26,t:"Spider-Man",i:"/gh4cZbhZxyTbgxQPxD0dOI8HDBw.jpg",a:"الرجل العنكبوت",y:2002,r:7.3,g:["أكشن","مغامرة"],p:["disney"],
+s:["يطلق خيوط","عنكبوت يلدغه","ماسك أحمر","يتعلق بالمباني","مع قوة كبيرة تجي مسؤولية كبيرة","عمه يموت","قبلة مقلوبة","goblin","جرين غوبلن","بيتر باركر","يتسلق"],
+o:"طالب ثانوي تلدغه عنكبوت معدلة ويحصل على قوى خارقة ويصير بطل خارق"},
 
-{id:27,t:"Toy Story",i:"/uXDfjJbdP4ijW5hWSBrPrlKpxab.jpg",a:"حكاية لعبة",y:1995,r:8.3,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["ألعاب حية","woody buzz","وودي","باز","لعبة رائد فضاء","الألعاب تتحرك لما البشر يمشون","to infinity and beyond","طفل","sid","لعب","كاوبوي ولعبة فضاء","you are a toy"],
-o:"لعبة كاوبوي يغار من لعبة رائد فضاء جديدة ويتعلمون يصيرون أصدقاء"},
+{id:27,t:"The Prestige",i:"/tRNlZbgNCNOpLpbPEz5L8G8A0JN.jpg",a:"الهيبة",y:2006,r:8.5,g:["غموض","إثارة"],p:["prime"],
+s:["ساحرين يتنافسون","خدعة سحرية","يختفي على المسرح","توأم","تسلا","قفص طيور","are you watching closely","يغرق","استنساخ","كريستيان بيل","هيو جاكمان"],
+o:"ساحرين يتنافسون بشراسة وكل واحد يحاول يكشف سر خدعة الثاني"},
 
-{id:28,t:"Spirited Away",i:"/39wmItIWsg5sZMyRUlLSLwD5mCl.jpg",a:"المخطوفة",y:2001,r:8.6,g:["أنيميشن","فانتازيا"],p:["netflix"],
-s:["حمام أرواح","بنت يابانية","no-face","وجه بلا ملامح","خنازير","أبوها وأمها تحولوا خنازير","عالم الأرواح","ميازاكي","هاكو","تنين","bathhouse","chihiro","بنت ضايعة بعالم غريب"],
-o:"بنت تضيع في عالم الأرواح ولازم تشتغل بحمام عشان تنقذ أبوها وأمها اللي تحولوا خنازير"},
+{id:28,t:"Frozen",i:"/kgwjIb2JDHRhNk4E2hMkhGHFTUU.jpg",a:"ملكة الثلج",y:2013,r:7.4,g:["أنيميشن","فانتازيا"],p:["disney"],
+s:["ملكة الثلج","let it go","أختها تتجمد","ثلج","قوى جليدية","أولاف","رجل ثلج يتكلم","آرندل","إلسا","آنا","يتحولون لجليد"],
+o:"أميرة بقوى جليدية تهرب من مملكتها وأختها تحاول ترجعها وتنقذ المملكة من الشتاء الأبدي"},
 
-{id:29,t:"Shutter Island",i:"/kve20tXMHZwsIcSfmI8bAS9Y42I.jpg",a:"جزيرة شاتر",y:2010,r:8.2,g:["إثارة","غموض"],p:["netflix","prime"],
-s:["جزيرة مستشفى مجانين","المحقق طلع مريض","asylum","twist","ليوناردو","مريض هرب","يحقق بجزيرة","ضباب","مستشفى نفسي","هلوسة","مطر وعاصفة","which is worse to live as a monster"],
-o:"محقق يروح لمستشفى نفسي على جزيرة يدور على مريضة هاربة، لكن الحقيقة تصدمه"},
+{id:29,t:"Pulp Fiction",i:"/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",a:"خيال مبتذل",y:1994,r:8.9,g:["جريمة","دراما"],p:["prime"],
+s:["حقيبة تلمع","رقص","يرقصون بالمطعم","ساعة بالمؤخرة","ابرة بالقلب","royale with cheese","شنطة","ترافولتا","صامويل جاكسون","حوار طويل","اقتباسات"],
+o:"قصص متشابكة عن عصابات ولصوص ومحتالين في لوس أنجلوس بأسلوب غير خطي"},
 
-{id:30,t:"Cast Away",i:"/opsRMq7mYdt4ITKaiKGjSuIFqIF.jpg",a:"المنبوذ",y:2000,r:7.8,g:["دراما","مغامرة"],p:["disney","prime"],
-s:["عالق على جزيرة لحاله","ويلسون كرة","wilson volleyball","island alone","يتكلم مع كرة","طيارة تطيح","توم هانكس","يولع نار","يصنع قارب","فيدكس","وحيد","يفقد ويلسون"],
-o:"رجل ينجو من تحطم طائرة ويعيش لحاله على جزيرة سنين، وكرة طائرة تصير صديقه الوحيد"},
+{id:30,t:"Coco",i:"/gGEsBPAijhVUFoiNpgZXqRro6uo.jpg",a:"كوكو",y:2017,r:8.4,g:["أنيميشن","فانتازيا"],p:["disney"],
+s:["يوم الموتى","عالم الأموات","ولد يحب الموسيقى","قيثارة","هياكل عظمية","مكسيكي","remember me","جيتار ذهبي","أجداد","عائلة ترفض الموسيقى","أرض الموتى"],
+o:"ولد مكسيكي يحب الموسيقى يدخل عالم الأموات ويكتشف سر عائلته"},
 
-{id:31,t:"The Pursuit of Happyness",i:"/iKRfg7JRBxQpahIFrax1EYpjipX.jpg",a:"البحث عن السعادة",y:2006,r:8.0,g:["دراما"],p:["netflix"],
-s:["أب وابنه مشردين","يبيت بالحمام","rubik cube","مكعب روبيك","will smith","متدرب","بدون بيت","يركض بالشارع","ويل سميث وابنه","فقر","سمسار أسهم","ينام بمحطة القطار"],
-o:"أب مشرد يكافح عشان يوفر حياة أحسن لابنه ويصير سمسار أسهم ناجح"},
+{id:31,t:"Jaws",i:"/lOlJ7EM6M0F4sSITRnYVPEvISOB.jpg",a:"الفك المفترس",y:1975,r:8.0,g:["رعب","إثارة"],p:["prime"],
+s:["قرش كبير","يهاجم الناس بالبحر","شاطئ","سمكة قرش عملاقة","يصطاد القرش","قارب صغير","we're gonna need a bigger boat","صيف","يسبحون","أسنان"],
+o:"قرش أبيض ضخم يهاجم شاطئ ومجموعة تطلع تصطاده بقارب صغير"},
 
-{id:32,t:"The Truman Show",i:"/vuza0WqY239yBXOadKlGwJsZJFE.jpg",a:"ذا ترومان شو",y:1998,r:8.2,g:["دراما","كوميدي"],p:["prime"],
-s:["حياته كلها برنامج تلفزيون","العالم كله مزيف","fake world","hidden cameras","جيم كاري","يكتشف إن كل حياته مصورة","قبة","كاميرات مخفية","يبحر لنهاية العالم","good morning and in case I don't see you","truman"],
-o:"رجل عادي يكتشف إن كل حياته من يوم ولد كانت برنامج تلفزيون حقيقي والكل ممثلين"},
+{id:32,t:"The Notebook",i:"/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",a:"المفكرة",y:2004,r:7.8,g:["رومانسي","دراما"],p:["netflix"],
+s:["حب قديم","يقرأ لها قصة","عجوز وعجوزة","مطر","يتبللون بالمطر","رسائل","summer love","حب صيفي","بحيرة","بط","يكتب لها كل يوم","alzheimer"],
+o:"رجل عجوز يقرأ قصة حب لزوجته اللي فقدت ذاكرتها — قصتهم هم"},
 
-{id:33,t:"Mad Max: Fury Road",i:"/8tZYtuWezp8JbcsvHYO0O46tFBO.jpg",a:"ماد ماكس: طريق الغضب",y:2015,r:8.1,g:["أكشن","مغامرة"],p:["prime"],
-s:["مطاردة بالصحراء","war rig","شاحنة كبيرة","صحرا","فيوريوسا","immortan joe","يرشون فمهم بالرش الفضي","witness me","flame guitar","قيتار نار","بنات يهربون","ماكس"],
-o:"امرأة محاربة تهرب ببنات من طاغية بالصحراء، والمطاردة ما توقف"},
+{id:33,t:"Up",i:"/vpbaRksMDPkQEECYbSAxFdVKJbZ.jpg",a:"فوق",y:2009,r:8.3,g:["أنيميشن","مغامرة"],p:["disney"],
+s:["بيت يطير بالبالونات","عجوز ومغامرة","بالونات","ولد سمين","كلب يتكلم","شلالات","طير كبير","عجوز طاير","بيت طاير","squirrel","ellie"],
+o:"عجوز يربط بيته ببالونات ويطير لأمريكا الجنوبية عشان يحقق حلم زوجته المتوفية"},
 
-{id:34,t:"The Martian",i:"/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",a:"المريخي",y:2015,r:8.0,g:["خيال علمي","مغامرة"],p:["disney"],
-s:["عالق على المريخ لحاله","يزرع بطاطس","مات ديمون","mars","potatoes","رائد فضاء","يخيط جرحه","يتواصل مع ناسا","mark watney","science the shit out of this","كوكب أحمر","يعيش لحاله على المريخ"],
-o:"رائد فضاء ينحط على المريخ لحاله ولازم يلقى طريقة يعيش لين فريقه يرجع له"},
+{id:34,t:"Spirited Away",i:"/39wmItIWsg5sZMyRUlDhRAAcYTy.jpg",a:"المخطوفة",y:2001,r:8.6,g:["أنيميشن","فانتازيا"],p:["netflix"],
+s:["بنت بعالم ثاني","أهلها تحولوا خنازير","حمام أرواح","ساحرة عجوزة","بدون وجه","no face","ياباني","ميازاكي","عالم أرواح","قطار","تنين أبيض"],
+o:"بنت تدخل عالم الأرواح وتشتغل بحمام عشان تنقذ أهلها اللي تحولوا لخنازير"},
 
-{id:35,t:"Avatar",i:"/jRXYjXNq0Cs2TcJjLkki24MLp7y.jpg",a:"أفاتار",y:2009,r:7.9,g:["خيال علمي","مغامرة"],p:["disney"],
-s:["كائنات زرقا","باندورا","أشجار مضيئة","navi","pandora","blue aliens","يتحكم بجسم ثاني","شجرة كبيرة","مقعد يمشي","طيران على تنين","عالم ملون","مخلوقات مضيئة","يتحول لأزرق"],
-o:"جندي مشلول يتحكم بجسم مخلوق أزرق على كوكب باندورا ويقع بحب ثقافتهم"},
+{id:35,t:"Mad Max: Fury Road",i:"/8tZYtuWezp8JbcsvHYO0O46tFBO.jpg",a:"ماكس المجنون: طريق الغضب",y:2015,r:8.1,g:["أكشن","خيال علمي"],p:["prime"],
+s:["سيارات بالصحراء","يطاردونهم","شاحنة كبيرة","war rig","صحراء","قيثارة نارية","يرشون فضي على الفم","furiosa","ماكس","يد صناعية","حرب طرق"],
+o:"امرأة تهرب بشاحنة من طاغية بالصحراء وماكس ينضم لها بمطاردة جنونية"},
 
-{id:36,t:"The Conjuring",i:"/wVYREutTvI2tmxr6ujrHT704wGF.jpg",a:"الشعوذة",y:2013,r:7.5,g:["رعب"],p:["netflix","prime"],
-s:["بيت مسكون","تصفيق بالظلام","clapping hands","haunted house","عائلة وارن","دمية","أشباح","قبو","ساعة توقف 3:07","شجرة","طاردين أرواح","annabelle","اللعبة المرعبة"],
-o:"عائلة تنتقل لبيت قديم مسكون، وخبراء خوارق يحاولون يساعدونهم"},
+{id:36,t:"Parasite",i:"/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",a:"طفيلي",y:2019,r:8.6,g:["إثارة","دراما"],p:["prime"],
+s:["عائلة فقيرة وعائلة غنية","يشتغلون عندهم","قبو","سري","فرق طبقات","رائحة","فيضان","كوري","حجر","يتسللون","عائلتين","يتظاهرون"],
+o:"عائلة فقيرة كورية تتسلل لحياة عائلة غنية وتشتغل عندهم لكن الأمور تنقلب"},
 
-{id:37,t:"It",i:"/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg",a:"إت",y:2017,r:7.3,g:["رعب"],p:["netflix","prime"],
-s:["مهرج بالمجاري","بالون أحمر","pennywise","clown sewer","red balloon","أطفال","يخافون","مهرج مرعب","georgie","يطفو","we all float down here","مجاري","بالوعة"],
+{id:37,t:"The Avengers",i:"/RYMX2wcKCBAr24UyPD7xwmjaTn.jpg",a:"المنتقمون",y:2012,r:8.0,g:["أكشن","خيال علمي"],p:["disney"],
+s:["أبطال خارقين يتجمعون","فريق أبطال","لوكي","نيويورك","بوابة فضائية","فضائيين يهاجمون","هالك يضرب لوكي","حاملة طائرات","شوارما","iron man","ثور","كابتن أمريكا"],
+o:"مجموعة أبطال خارقين يتحدون عشان يوقفون لوكي وجيشه الفضائي من غزو الأرض"},
+
+{id:38,t:"Shutter Island",i:"/kve20tXMHZp4y6OKiODsz1q7JlP.jpg",a:"جزيرة المصحة",y:2010,r:8.2,g:["إثارة","غموض"],p:["prime","netflix"],
+s:["جزيرة مجانين","محقق يحقق","مصحة","مريض هرب","حلم","ليوناردو","يكتشف إنه المجنون","عاصفة","منارة","تحقيق","ماي","نهاية صادمة"],
+o:"محقق يروح جزيرة مصحة عقلية يحقق باختفاء مريضة ويكتشف حقيقة صادمة"},
+
+{id:39,t:"WALL-E",i:"/hbhFnRzzg6ZDmm8YAmxBnQpQIPh.jpg",a:"وول-إي",y:2008,r:8.4,g:["أنيميشن","خيال علمي"],p:["disney"],
+s:["روبوت وحيد","ينظف الأرض","يجمع زبالة","فضاء","حب روبوتات","إيف","يمسك يدها","أرض ما فيها بشر","صرصور","سفينة فضائية","نبتة صغيرة"],
+o:"روبوت وحيد ينظف الأرض المهجورة يقع بحب روبوت متطورة ويتبعها للفضاء"},
+
+{id:40,t:"The Social Network",i:"/n0ybibhJtQ5icDqTp8eRytcIw2Q.jpg",a:"الشبكة الاجتماعية",y:2010,r:7.8,g:["دراما"],p:["netflix"],
+s:["فيسبوك","مارك زوكربيرغ","هارفارد","يخترع موقع","يسرق الفكرة","قضية","مليارات","تكنولوجيا","يبرمج","صديقه يخونه","وينكلفوس"],
+o:"قصة اختراع فيسبوك والصراعات والخيانات اللي صارت بين مؤسسيه"},
+
+{id:41,t:"Scarface",i:"/iQ5ztdjvteGeboXjCBPNHoZ1VVX.jpg",a:"وجه ندبة",y:1983,r:8.3,g:["جريمة","دراما"],p:["prime","netflix"],
+s:["say hello to my little friend","مهاجر كوبي","تاجر مخدرات","كوكايين","يصير قوي","قصر","مسبح","سلاح كبير","ميامي","تمثال","ندبة على وجهه","مونتانا"],
+o:"مهاجر كوبي يصير أكبر تاجر مخدرات في ميامي ويطيح بسبب جشعه وجنونه"},
+
+{id:42,t:"Gravity",i:"/kGXME6A5WQJEaGOxIjMtS8MGFSr.jpg",a:"جاذبية",y:2013,r:7.7,g:["خيال علمي","إثارة"],p:["prime"],
+s:["رائدة فضاء ضايعة","فضاء","تدور بالفضاء","حطام","ما فيه أكسجين","ساندرا بولوك","محطة فضاء","صمت الفضاء","كابل ينقطع","تحاول ترجع للأرض"],
+o:"رائدة فضاء تضيع بالفضاء بعد حادث ولازم تلقى طريقة ترجع للأرض"},
+
+{id:43,t:"It",i:"/9E2y5Q7WlCVNEhP5GiVTjhEhx1o.jpg",a:"ذلك المهرج",y:2017,r:7.3,g:["رعب"],p:["prime"],
+s:["مهرج مخيف","بالون أحمر","بيني وايز","مجاري","أطفال","يخافون","clown","we all float down here","ديري","قارب ورقي","يظهر ويختفي"],
 o:"مجموعة أطفال يواجهون مهرج شرير يعيش بالمجاري ويصطاد الأطفال"},
 
-{id:38,t:"A Quiet Place",i:"/nAU74GmpUk7t5iklEp3bufwDq4n.jpg",a:"مكان هادئ",y:2018,r:7.5,g:["رعب","خيال علمي"],p:["prime"],
-s:["ما يقدرون يتكلمون","وحوش تسمع","silence monsters","عائلة ساكتة","لغة إشارة","مخلوقات تهاجم بالصوت","يمشون حفاة","رمل","أم حامل","صراخ","waterfall","شلال"],
-o:"عائلة تعيش بصمت تام لأن فيه مخلوقات تهاجم أي شي يصدر صوت"},
+{id:44,t:"John Wick",i:"/fZPSd91yGE9fCcCe6OoQr6E3Bev.jpg",a:"جون ويك",y:2014,r:7.4,g:["أكشن","إثارة"],p:["prime"],
+s:["يقتل بقلم رصاص","قاتل محترف","يقتلون كلبه","كيانو ريفز","سيارة موستنج","عالم القتلة","عملات ذهبية","فندق","بابا ياغا","انتقام","continental"],
+o:"قاتل محترف متقاعد يرجع للعمل بعد ما يقتلون كلبه ويسرقون سيارته"},
 
-{id:39,t:"Get Out",i:"/tFXcEccSQMf3zy7uCiqVIJZH6aB.jpg",a:"اخرج",y:2017,r:7.7,g:["رعب","إثارة"],p:["prime"],
-s:["شاب أسود يزور عائلة بيضاء","hypnosis","sunken place","تنويم مغناطيسي","المكان الغارق","ملعقة شاي","فنجان شاي","يغرق","عائلة غريبة","مزاد","عنصرية","خادمين غريبين"],
-o:"شاب أسود يزور عائلة صديقته البيضاء ويكتشف سر مرعب"},
-
-{id:40,t:"Saw",i:"/aexhJBfKklDOcpiwISBqiEkTOaw.jpg",a:"المنشار",y:2004,r:7.6,g:["رعب","إثارة"],p:["prime"],
-s:["مقيد برجله","منشار","مصيدة","jigsaw","puppet","دمية على تراي سيكل","حمام","I want to play a game","لعبة الموت","يقطع رجله","مفتاح","trap","ألغاز"],
-o:"رجلين يصحون مقيدين بحمام ولازم يلعبون لعبة مريضة عشان يعيشون"},
-
-{id:41,t:"The Ring",i:"/btkPASnNnJQSnrOJ6v2Gl05tFzG.jpg",a:"الحلقة",y:2002,r:7.1,g:["رعب"],p:["prime"],
-s:["بنت تطلع من التلفزيون","شريط فيديو ملعون","سبعة أيام","seven days","TV girl","cursed video tape","بئر","بنت شعرها طويل","صحفية","تلفون يرن"],
-o:"صحفية تكتشف شريط فيديو ملعون، كل من يشوفه يموت بعد سبعة أيام"},
-
-{id:42,t:"World War Z",i:"/1PVKS5IhsOm85MCRG3MKP1VJBJI.jpg",a:"حرب زد العالمية",y:2013,r:7.0,g:["أكشن","رعب"],p:["prime"],
-s:["زومبي يتسلقون الجدار","zombie swarm","wall climbing","براد بيت","وباء","فيروس يحول الناس زومبي","طيارة","إسرائيل","جدار","يركضون مثل الموج","أمم متحدة","لقاح"],
-o:"موظف أممي يدور العالم عشان يلقى حل لوباء يحول الناس زومبي"},
-
-{id:43,t:"I Am Legend",i:"/sUK1YCBIASNfBpGrwIMCmKcrHoI.jpg",a:"أنا أسطورة",y:2007,r:7.2,g:["خيال علمي","رعب"],p:["prime"],
-s:["آخر إنسان على الأرض","مدينة فاضية","زومبي بالليل","ويل سميث","كلب يموت","last man","empty city","يتكلم مع دمى","نيويورك فاضية","يدور علاج","مختبر","يصيد غزلان"],
-o:"عالم فيروسات هو آخر إنسان في نيويورك، يدور علاج والمصابين يهاجمونه بالليل"},
-
-{id:44,t:"Gladiator",i:"/ty8TGRuvJLPUmAR1H1nRIsgCLYl.jpg",a:"المصارع",y:2000,r:8.5,g:["أكشن","دراما"],p:["prime"],
-s:["مصارع بالحلبة","are you not entertained","روما","قيصر","عبد","ألست مستمتعاً","راسل كرو","كولوسيوم","نمور","سيوف","الإمبراطور","انتقام","يقتلون عائلته","جنرال يصير عبد"],
-o:"جنرال روماني يصير عبد ومصارع بعد ما الإمبراطور الجديد يقتل عائلته، ويبي ينتقم"},
-
-{id:45,t:"Saving Private Ryan",i:"/uqx37cS8cpHg8U35KDSO3MYX1ul.jpg",a:"إنقاذ الجندي رايان",y:1998,r:8.6,g:["أكشن","دراما"],p:["prime"],
-s:["إنزال نورماندي","شاطئ الموت","beach landing","D-Day","حرب عالمية ثانية","يدورون على جندي","توم هانكس","رصاص","دم","يرتجف","جندي أخوانه ماتوا","earn this"],
-o:"فريق يخاطر بحياتهم عشان ينقذون جندي واحد أخوانه الثلاث ماتوا بالحرب"},
-
-{id:46,t:"The Silence of the Lambs",i:"/uS9m8OBk1RVFDUGEeKbiDVR8A49.jpg",a:"صمت الحملان",y:1991,r:8.6,g:["إثارة","جريمة"],p:["prime"],
-s:["هانيبال ليكتر","fava beans","يأكل بشر","قناع","سجين ذكي","كلاريس","عميلة FBI","يشم","it puts the lotion","قبو","فراشات","serial killer","سفاح"],
-o:"عميلة FBI جديدة تستعين بسفاح ذكي مسجون عشان يساعدها تلقى سفاح ثاني"},
-
-{id:47,t:"Se7en",i:"/6yoghtyTpznpBik8EngEmJskVUO.jpg",a:"سبعة",y:1995,r:8.6,g:["جريمة","إثارة"],p:["prime"],
-s:["سبع خطايا مميتة","صندوق","what's in the box","seven deadly sins","مطر","محقق","brad pitt","morgan freeman","قاتل متسلسل","كسل شراهة غضب","الصندوق بالنهاية"],
-o:"محققين يطاردون قاتل يرتكب جرائم على أساس الخطايا السبع المميتة"},
-
-{id:48,t:"Gone Girl",i:"/lv5xShBIDPe6syEsMFOBFwE3TSi.jpg",a:"الفتاة المفقودة",y:2014,r:8.1,g:["إثارة","غموض"],p:["prime","disney"],
-s:["زوجته تختفي","يشكون فيه","wife disappears","twist","بن أفلك","مذكرات","خطة","تمثل","cool girl","أميزنق إيمي","الزوجة رجعت","إعلام"],
-o:"رجل يصير المشتبه الأول لما زوجته تختفي، لكن الحقيقة أعقد بكثير"},
-
-{id:49,t:"The Hangover",i:"/uluPviU9bvX7fijMth5L8nNHIBT.jpg",a:"صداع الكحول",y:2009,r:7.7,g:["كوميدي"],p:["prime"],
-s:["نمر بالحمام","فقدوا العريس","tiger bathroom","missing groom","baby","لاس فيقاس","ما يتذكرون شي","حفلة عزوبية","سن مكسور","مايك تايسون","ولد رضيع","mr chow","سطح الفندق"],
-o:"ثلاث أصحاب يصحون بعد حفلة عزوبية بلاس فيقاس وما يتذكرون شي، والعريس ضايع"},
-
-{id:50,t:"Terminator 2",i:"/weVXMD5QBGeQil4HEATZqAkXz1E.jpg",a:"المدمر 2",y:1991,r:8.6,g:["أكشن","خيال علمي"],p:["prime"],
-s:["روبوت من المستقبل","I'll be back","thumbs up in lava","إصبع بالحمم","يتحول لسائل","liquid metal","T-1000","أرنولد","يحمي الولد","شوارزنيجر","سايبورغ","عيون حمرا","judgment day","هيكل معدني"],
-o:"روبوت من المستقبل يرجع عشان يحمي ولد من روبوت أقوى يتحول لأي شكل"},
-
-{id:51,t:"The Revenant",i:"/ji3ecJphATlVgWNY0B4RKm4yh2L.jpg",a:"العائد",y:2015,r:8.0,g:["دراما","مغامرة"],p:["disney","prime"],
-s:["دب يهاجمه","bear attack","يعيش بالبرد","ليوناردو","يأكل سمك ني","ثلج","انتقام","يدفنونه حي","يزحف","صياد","frontier","هنود","ابنه يموت"],
-o:"صياد في البرية ينجو من هجوم دب ويزحف عبر البرد عشان ينتقم من اللي خانه"},
-
-{id:52,t:"Django Unchained",i:"/7oWY8VDWW7thTzWh3OKYRkWUlD5.jpg",a:"جانغو طليقاً",y:2012,r:8.5,g:["أكشن","دراما"],p:["prime"],
-s:["عبد حر ينتقم","bounty hunter","كاوبوي","عبودية","ليوناردو","كريستوف والتز","يقتل الأسياد","تارنتينو","جنوب أمريكا","مزرعة","حصان","مسدس","دم كثير"],
-o:"عبد محرر يتعاون مع صياد مكافآت عشان ينقذ زوجته من مزرعة وحشية"},
-
-{id:53,t:"Kill Bill: Vol. 1",i:"/v7TaX8kXMXYg1VAtFMIL2bNFCfJ.jpg",a:"اقتل بيل",y:2003,r:8.2,g:["أكشن"],p:["prime"],
-s:["بدلة صفرا","yellow suit","سيف","عروس تنتقم","كونغ فو","يابان","تقتل 88","uma thurman","ياباني","كاتانا","bride","تارنتينو","زفاف","يقتلون الكل بالعرس","أفعى"],
-o:"عروسة تصحى من غيبوبة وتبدأ تنتقم من العصابة اللي حاولت تقتلها يوم عرسها"},
-
-{id:54,t:"The Wolf of Wall Street",i:"/34m2tygAYBGS1g9Cv9DZiiB8Vuz.jpg",a:"ذئب وول ستريت",y:2013,r:8.2,g:["جريمة","كوميدي"],p:["prime"],
-s:["فلوس كثيرة","مخدرات","يخت","ليوناردو","وول ستريت","أسهم","نصاب","حفلات مجنونة","يرمي فلوس","يمشي وهو سكران","FBI","sell me this pen","سمسار"],
-o:"سمسار أسهم نصاب يصير غني بطرق غير قانونية ويعيش حياة مجنونة"},
-
-{id:55,t:"Joker",i:"/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg",a:"جوكر",y:2019,r:8.4,g:["دراما","جريمة"],p:["prime"],
-s:["رقص على الدرج","stairs dance","clown","مهرج حزين","واكين فينيكس","أرثر","يضحك وهو حزين","مجتمع","قتل بالتلفزيون","مظاهرات","أم مريضة","مكياج مهرج","you get what you deserve","يضحك غصب"],
-o:"رجل مريض نفسياً يتحول من كوميدي فاشل لمجرم فوضوي ويصير رمز"},
-
-{id:56,t:"Parasite",i:"/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",a:"طفيلي",y:2019,r:8.5,g:["إثارة","دراما"],p:["prime"],
-s:["عائلة فقيرة وعائلة غنية","قبو","basement","فيضان","يشتغلون عند الأغنياء","رائحة","كوريا","يتسللون","حجر","stone","سائق","مدرسة","يمثلون","فرق طبقي","مطر"],
-o:"عائلة فقيرة كورية تتسلل لحياة عائلة غنية، لكن يكتشفون سر مخفي بالقبو"},
-
-{id:57,t:"The Prestige",i:"/tRNlZbgNCNOpLpbPEz5L8G8A0JN.jpg",a:"الهيبة",y:2006,r:8.5,g:["إثارة","غموض"],p:["prime"],
-s:["ساحرين متنافسين","magic trick","خدعة سحرية","توأم","twins","الآلة","تسلا","كريستيان بيل","هيو جاكمان","يختفي","نولان","استنساخ","قبعات","transported man"],
-o:"ساحرين يتنافسون بشكل مهووس وكل واحد يبي يتفوق على الثاني بأي ثمن"},
-
-{id:58,t:"Ocean's Eleven",i:"/bGzBnWOopIMAfhMBmnBVCw3Hjhj.jpg",a:"أوشنز إليفن",y:2001,r:7.7,g:["جريمة","كوميدي"],p:["prime"],
-s:["سرقة كازينو","casino heist","لاس فيقاس","فريق لصوص","جورج كلوني","براد بيت","خطة محكمة","يسرقون ثلاث كازينوهات","خزنة","eleven","أحد عشر حرامي"],
-o:"أحد عشر حرامي محترف يخططون لسرقة ثلاث كازينوهات في لاس فيقاس بليلة واحدة"},
-
-{id:59,t:"Speed",i:"/o1RRHsMk0VlC6rNFVNqMdHiQJdA.jpg",a:"السرعة",y:1994,r:7.3,g:["أكشن","إثارة"],p:["disney"],
-s:["باص ما يقدر يوقف","لو بطأ ينفجر","bus bomb","كيانو ريفز","باص","سرعة","50 ميل","لو نزل عن 50 ينفجر","قنبلة","سائقة","مجنون"],
-o:"قنبلة على باص تنفجر لو سرعته نزلت تحت 50 ميل بالساعة"},
-
-{id:60,t:"Die Hard",i:"/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg",a:"داي هارد",y:1988,r:8.2,g:["أكشن"],p:["disney"],
-s:["رهائن ببرج","حفاة","barefoot","بروس ويليس","عيد الميلاد","yippee ki yay","يمشي على زجاج","برج","إرهابيين","شرطي وحيد","hans gruber","ألماني","ناكاتومي","duct"],
-o:"شرطي يحارب لحاله مجموعة إرهابيين محتجزين رهائن ببرج بليلة عيد الميلاد"},
-
-{id:61,t:"Mission: Impossible",i:"/zb81EjMAIFP0R2jBZjMIkcbPMoN.jpg",a:"المهمة المستحيلة",y:1996,r:7.1,g:["أكشن","إثارة"],p:["prime"],
-s:["معلق بحبل","يتدلى من السقف","أقنعة وجه","hanging ceiling","face mask","توم كروز","يركض","مستحيل","إيثان هانت","CIA","يتسلق","قطار","خيانة"],
-o:"عميل سري يكتشف إن فريقه انخان ولازم يثبت براءته ويوقف الخاين"},
-
-{id:62,t:"Fast & Furious",i:"/lgCEntS9mHagxdL5hb3qaV4qYKb.jpg",a:"السرعة والغضب",y:2001,r:6.8,g:["أكشن"],p:["prime","netflix"],
-s:["سباق سيارات","عائلة","family","فن ديزل","سيارات سريعة","نايتروس","شوارع","سباق","حرامية","شاحنات","quarter mile","يعيشون حياتهم ربع ميل بكل مرة"],
-o:"شرطي سري يتسلل لعصابة سباقات شوارع وسرقات"},
-
-{id:63,t:"Transformers",i:"/211aA75GOzFVjGHMPi5bmirRclp.jpg",a:"المتحولون",y:2007,r:7.0,g:["أكشن","خيال علمي"],p:["prime"],
-s:["سيارات تتحول لروبوتات","robots cars transform","أوبتمس برايم","بمبل بي","ديسيبتيكون","يتحول","سيارة صفرا","كاميرو","شاحنة","autobots rollout","روبوتات عملاقة تقاتل"],
-o:"روبوتات عملاقة من الفضاء تتحول لسيارات وتتقاتل على الأرض"},
-
-{id:64,t:"Ratatouille",i:"/t3vaWRPSf6WjDSamIkKDs1iQWna.jpg",a:"خلطبيطة",y:2007,r:8.1,g:["أنيميشن","كوميدي"],p:["disney"],
-s:["فأر يطبخ","rat cooking","باريس","مطعم فرنسي","يتحكم بالشعر","فأر طباخ","anyone can cook","ريمي","لينغويني","ناقد الطعام","أكل فاخر","يطبخ وهو على راسه"],
-o:"فأر يحلم يصير طباخ بباريس ويتعاون مع عامل مطعم عن طريق التحكم بشعره"},
-
-{id:65,t:"Inside Out",i:"/2H1TmgdfNtsKlU9jKdeNyGAyOfl.jpg",a:"قلباً وقالباً",y:2015,r:8.1,g:["أنيميشن"],p:["disney"],
-s:["مشاعر شخصيات","فرح حزن","joy sadness","عقل بنت","ذكريات","كرات ملونة","صديق خيالي","بينغ بونغ","خوف اشمئزاز غضب","emotions characters","islands of personality"],
-o:"المشاعر الخمس داخل عقل بنت صغيرة يتحكمون بحياتها وذكرياتها"},
-
-{id:66,t:"The Notebook",i:"/rNzQyW4f8B8cQeg7Dgj3n6eT5k9.jpg",a:"المفكرة",y:2004,r:7.8,g:["رومانسي","دراما"],p:["prime","netflix"],
-s:["حب وقصة قديمة","مطر وبوسة","rain kiss","يقرأ لها","شيخ وشيخة","يحكي لها قصتهم","ريان غوزلينغ","رسائل","حرب","الزهايمر","بحيرة","بط","إذا أنت طير أنا طير"],
-o:"رجل عجوز يقرأ قصة حب لامرأة بالمستشفى، والقصة طلعت قصتهم هم"},
-
-{id:67,t:"La La Land",i:"/uDO8zWDhfWwoFdKS4fzkUJt0Rf0.jpg",a:"لالا لاند",y:2016,r:8.0,g:["رومانسي","موسيقي"],p:["prime","netflix"],
-s:["رقص وغناء","هوليوود","jazz","جاز","نجوم","ريان غوزلينغ","إيما ستون","بيانو","أحلام","ممثلة وعازف","ما يتزوجون بالنهاية","حزين","ألوان","شمس"],
-o:"عازف جاز وممثلة يحلمون ويحبون بعض بهوليوود، لكن أحلامهم تفرقهم"},
-
-{id:68,t:"Rocky",i:"/cqFJr0CIDHdWlkdCpBPGEJkaAWy.jpg",a:"روكي",y:1976,r:8.1,g:["دراما","رياضة"],p:["prime"],
-s:["ملاكم","يركض على الدرج","boxing","stairs training","فيلادلفيا","أدريان","يتدرب","يضرب لحم","سلفستر ستالون","بطل العالم","يقف بعد ما يطيح","apollo creed","يوقف النزال"],
-o:"ملاكم مغمور يحصل على فرصة ينازل بطل العالم ويبي يثبت نفسه"},
-
-{id:69,t:"Gravity",i:"/kZ2nZw8dp0aclKlLhbI1SinzMQH.jpg",a:"جاذبية",y:2013,r:7.7,g:["خيال علمي","إثارة"],p:["prime"],
-s:["عالقة بالفضاء","حطام يدمر كل شي","space debris alone","ساندرا بولوك","رائدة فضاء","أوكسجين ينفد","تدور حول الأرض","محطة فضاء تتدمر","جورج كلوني","ما فيه صوت بالفضاء"],
-o:"رائدة فضاء تعلق وحدها بالفضاء بعد حطام يدمر مكوكها ولازم ترجع للأرض"},
-
-{id:70,t:"Alien",i:"/vfrQk5IPloGg1v9Rzbh2Eg3VGyM.jpg",a:"الكائن",y:1979,r:8.5,g:["رعب","خيال علمي"],p:["disney"],
-s:["مخلوق يطلع من صدره","فضاء","سفينة فضاء","chest burster","كائن فضائي يصطاد الطاقم","ريبلي","حمض","وجهه يلتصق","alien egg","بيضة","قطة","سيغورني ويفر","in space no one can hear you scream"],
-o:"طاقم سفينة فضاء يكتشفون مخلوق فضائي يصطادهم واحد واحد"},
-
-{id:71,t:"Predator",i:"/uIEaKPMPGJsknCEOrdiylchYUEH.jpg",a:"المفترس",y:1987,r:7.8,g:["أكشن","خيال علمي"],p:["disney","prime"],
-s:["مخلوق يصطاد بالغابة","يتخفى يصير شفاف","أرنولد","شوارزنيجر","حرارة","أشعة حمراء","غابة","جندي","يقتل الكل","get to the chopper","يتخفى بالطين","صياد فضائي","خوذة"],
-o:"فريق عسكري بالغابة يكتشفون إن فيه مخلوق فضائي يصطادهم"},
-
-{id:72,t:"Scarface",i:"/iQ5ztdjvteGeboqlp8EvLpg2bs.jpg",a:"الوجه ذو الندبة",y:1983,r:8.3,g:["جريمة","دراما"],p:["prime","netflix"],
-s:["say hello to my little friend","كوكايين","مهاجر كوبي","مافيا","ميامي","الباتشينو","يصعد للقمة","يطيح","مخدرات","قصر كبير","سلسلة ذهبية","رشاش","tony montana"],
-o:"مهاجر كوبي يصعد لقمة عالم المخدرات بميامي ويطيح بسبب جشعه"},
-
-{id:73,t:"The Incredibles",i:"/2LqaLgk1SUgPGnBVfaFOaxgMnEh.jpg",a:"الخارقون",y:2004,r:8.0,g:["أنيميشن","أكشن"],p:["disney"],
-s:["عائلة أبطال خارقين","superhero family","أب سمين بطل","أم تتمطط","ولد سريع","بنت تختفي","بيبي بقوى","syndrome","عباءة","no capes","edna mode","يرجعون للبطولة"],
-o:"عائلة أبطال خارقين متقاعدين يرجعون للعمل لما يظهر شرير جديد"},
-
-{id:74,t:"Shrek",i:"/iB64vpL3dIObv2mUrd7LhFlNfhQ.jpg",a:"شريك",y:2001,r:7.9,g:["أنيميشن","كوميدي"],p:["netflix"],
-s:["وحش أخضر","ogre donkey","حمار يتكلم","أميرة","shrek","فيونا","تنين","قلعة","مستنقع","lord farquaad","fairy tale","خرافات","مرآة سحرية","رجل خبز زنجبيل"],
-o:"وحش أخضر ينقذ أميرة بمساعدة حمار ثرثار عشان يرجع مستنقعه"},
-
-{id:75,t:"Kung Fu Panda",i:"/wWb44Dh7Mo47NIKkz93WkNOHmPM.jpg",a:"كونغ فو باندا",y:2008,r:7.6,g:["أنيميشن","أكشن"],p:["netflix","prime"],
-s:["باندا يتعلم كنق فو","panda martial arts","سمين","تنين محارب","مختار","شيفو","تاي لونغ","نودلز","أبوه يبيع شوربة","ما فيه سر","secret ingredient","skadoosh"],
-o:"باندا سمين يحب الأكل ينختار بالغلط كمحارب التنين ولازم ينقذ القرية"},
-
-{id:76,t:"The Social Network",i:"/n0ybibhJtQ5icDqTp8eRytcIHJx.jpg",a:"الشبكة الاجتماعية",y:2010,r:7.8,g:["دراما"],p:["prime","netflix"],
-s:["مؤسس فيسبوك","مارك زوكربيرغ","هارفارد","يبرمج وهو سكران","facebook creation","يخون صاحبه","يقاضونه","إدواردو","توأم وينكلفوس","مليارات","أصغر ملياردير"],
-o:"قصة تأسيس فيسبوك والخلافات والخيانات بين مؤسسيه"},
-
-{id:77,t:"A Beautiful Mind",i:"/hwg2jwfhlMBMzKn6zBMwTECn7HH.jpg",a:"عقل جميل",y:2001,r:8.2,g:["دراما"],p:["prime"],
-s:["عبقري رياضيات","يشوف ناس مو موجودين","hallucinations","جون ناش","هلوسة","أرقام","شيفرة","يكتشف إنه مريض","schizophrenia","nobel","جامعة","أنماط","سري"],
-o:"عالم رياضيات عبقري يكتشف إن الناس والأحداث اللي حوله كلها هلوسة"},
-
-{id:78,t:"Edge of Tomorrow",i:"/xjw62tgEvwVCl1kHSJC2YiEjSqw.jpg",a:"حافة الغد",y:2014,r:7.9,g:["أكشن","خيال علمي"],p:["prime"],
-s:["يموت ويرجع من الأول","time loop aliens","حلقة زمنية","كائنات فضائية","يتدرب كل مرة","إيملي بلنت","توم كروز","يعيش نفس اليوم","live die repeat","حرب","درع","شاطئ"],
-o:"جندي يعلق بحلقة زمنية كل مرة يموت يرجع لبداية المعركة ضد كائنات فضائية"},
-
-{id:79,t:"Juno",i:"/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg",a:"جونو",y:2007,r:7.4,g:["كوميدي","دراما"],p:["disney"],
-s:["بنت مراهقة حامل","teenage pregnancy","تعطي الطفل لعائلة","adoption","هامبرغر فون","ولد غريب","مراهقة","حمل","تبني","إلين بيج"],
-o:"مراهقة تحمل وتقرر تعطي الطفل لعائلة تبي تتبنى"},
-
-{id:80,t:"The Greatest Showman",i:"/b9VUInR0aBDjZGqMINq8E7PByOF.jpg",a:"استعراضي العظيم",y:2017,r:7.5,g:["موسيقي","دراما"],p:["disney"],
-s:["سيرك","رقص وغناء","this is me","هيو جاكمان","بارنوم","أشخاص مختلفين","رجل ملتحي","مرأة ملتحية","عرض","أغاني","حلم","من الفقر للغنى"],
-o:"رجل يأسس سيرك مع أشخاص مميزين ويحقق حلمه بأكبر استعراض على وجه الأرض"},
-
-{id:81,t:"Moana",i:"/4jnJ5HFJjMBaAtOicDqFpNl6ukj.jpg",a:"موانا",y:2016,r:7.6,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["بنت تبحر","ماوي","إله","محيط","قلب","how far I'll go","you're welcome","ديوي ذا روك","جزيرة","بولينيزيا","قلب تيفيتي","الماء يختارها","ديك"],
-o:"بنت من جزيرة بولينيزية تبحر عشان ترجع قلب إلهة مع نص إله مغرور"},
-
-{id:82,t:"How to Train Your Dragon",i:"/ygGmAO60t8GyqUo9xYeYxSZAR3E.jpg",a:"كيف تروض تنينك",y:2010,r:8.1,g:["أنيميشن","مغامرة"],p:["netflix","prime"],
-s:["ولد وتنين","viking dragon friend","فايكنغ","تنين أسود","toothless","بلا أسنان","يطير على تنين","يصادق تنين","قرية","يحاربون تنانين","hiccup","ذيل"],
-o:"ولد فايكنغ يصادق تنين بدل ما يقتله ويغير نظرة قريته للتنانين"},
-
-{id:83,t:"Despicable Me",i:"/9lOloREsAhBu0pSA9Z4iGBPLU9V.jpg",a:"أنا الحقير",y:2010,r:7.6,g:["أنيميشن","كوميدي"],p:["netflix","prime"],
-s:["مينيونز","شرير يتبنى بنات","minions","صفر","banana","villain dad","يسرق القمر","بنات صغار","gru","غرو","يونيكورن","أصفر","it's so fluffy"],
-o:"شرير يتبنى ثلاث بنات عشان يستغلهم بخطته لسرقة القمر، لكن يصير يحبهم"},
-
-{id:84,t:"Now You See Me",i:"/oLBCMtQfv0P4jdFPo29IpVLm1Kw.jpg",a:"الآن تراني",y:2013,r:7.3,g:["إثارة","جريمة"],p:["prime","netflix"],
-s:["سحرة حرامية","يسرقون بنك على المسرح","magician robbers","خدعة","أربع سحرة","فلوس تنزل من السقف","FBI","أقرب ما تنظر أبعد ما تشوف","the closer you look","horsemen"],
-o:"أربع سحرة يسرقون بنوك أثناء عروضهم ويوزعون الفلوس على الجمهور والشرطة تطاردهم"},
-
-{id:85,t:"Zootopia",i:"/hlK0e0aAQsYwv3FKmOxYhF8EXRP.jpg",a:"زوتوبيا",y:2016,r:8.0,g:["أنيميشن","مغامرة"],p:["disney"],
-s:["أرنب شرطية","ثعلب","مدينة حيوانات","bunny cop fox","جودي","نيك","حيوانات تتكلم","حيوانات مفترسة تتوحش","try everything","عنصرية حيوانات","carrot pen"],
+{id:45,t:"Zootopia",i:"/hlK0e0aAQ5OuEtnIe5R2TihD2kL.jpg",a:"زوتوبيا",y:2016,r:8.0,g:["أنيميشن","مغامرة"],p:["disney"],
+s:["أرنبة شرطية","ثعلب محتال","مدينة حيوانات","judy hopps","nick wilde","حيوانات تمشي على اثنين","حيوانات متحضرة","جريمة","تحقيق","حيوانات ضارية"],
 o:"أرنبة تصير أول شرطية بمدينة الحيوانات وتتعاون مع ثعلب محتال لحل قضية"},
 
-{id:86,t:"The Imitation Game",i:"/zSqJ1qFq8NXFfi7JeIYMlzyR0dx.jpg",a:"لعبة المحاكاة",y:2014,r:8.0,g:["دراما"],p:["netflix"],
-s:["يفك شيفرة الحرب","enigma","إنيغما","تورينغ","ذكاء اصطناعي","حرب عالمية ثانية","كمبيوتر","يكسر الكود","بندكت كامبرباتش","عبقري","سري","يحفظ أسرار"],
-o:"عالم رياضيات يبني آلة عشان يفك شيفرة إنيغما الألمانية بالحرب العالمية الثانية"},
+{id:46,t:"The Incredibles",i:"/2LqaLgk1SUgPWmSgjHDTi3Mxqra.jpg",a:"الخارقون",y:2004,r:8.0,g:["أنيميشن","أكشن"],p:["disney"],
+s:["عائلة أبطال خارقين","أبطال متخفيين","أبوهم قوي","أمهم تتمطط","ولد سريع","بنت تختفي","بيبي خارق","syndrome","جزيرة","روبوت عملاق"],
+o:"عائلة أبطال خارقين متقاعدين يرجعون للبطولة لما تهديد جديد يظهر"},
 
-{id:87,t:"Bohemian Rhapsody",i:"/lHu1wtNaczFPGFDTrjCSzeLPTKN.jpg",a:"بوهيميان رابسودي",y:2018,r:7.9,g:["دراما","موسيقي"],p:["disney","prime"],
-s:["فريدي ميركوري","queen","كوين","we will rock you","حفلة","live aid","مغني","أسنان","شارب","رامي مالك","rock","is this the real life","ويمبلي"],
-o:"قصة حياة فريدي ميركوري مغني فرقة كوين من البداية لحفلة لايف إيد الأسطورية"},
+{id:47,t:"Saw",i:"/iKApOJhPnLgELbPWnFwJWTP17H8.jpg",a:"المنشار",y:2004,r:7.6,g:["رعب","غموض"],p:["prime"],
+s:["لعبة موت","منشار","مقيدين بالحمام","أحجية","jigsaw","دمية على دراجة","I want to play a game","قطع رجله","مفتاح","منشار يقطع رجل","فخ"],
+o:"شخصين يصحون مقيدين بحمام ولازم يحلون أحجية مريضة عشان ينجون من الموت"},
 
-{id:88,t:"Prisoners",i:"/uhBqjiJHOopnQT1qFXuCJCISHxp.jpg",a:"سجناء",y:2013,r:8.1,g:["إثارة","جريمة"],p:["prime"],
-s:["بنات مختطفات","أب ياخذ القانون بيده","kidnapped girls","هيو جاكمان","جيك جلنهال","عيد الشكر","يعذب المشتبه","صافرة","مطر","محقق","متاهة","شجرة","قبو"],
-o:"أب يأخذ القانون بيده لما بناته ينخطفون والشرطة ما تلقى شي"},
+{id:48,t:"Ratatouille",i:"/t3vJiO9fLmhXDgMA4KNNm8oCBsu.jpg",a:"خلطبيطة بالصلصة",y:2007,r:8.0,g:["أنيميشن","كوميدي"],p:["disney"],
+s:["فأر يطبخ","يتحكم بالشيف من شعره","مطعم فرنسي","باريس","طباخ","anyone can cook","ريمي","لينغويني","ناقد طعام","يسحب شعره","مطبخ"],
+o:"فأر موهوب بالطبخ يتعاون مع عامل مطعم ويتحكم فيه من شعره عشان يطبخ"},
 
-{id:89,t:"District 9",i:"/tuGlQkqLxnodDMPFCmR4K89geJL.jpg",a:"المنطقة 9",y:2009,r:7.9,g:["خيال علمي","أكشن"],p:["prime"],
-s:["كائنات فضائية بالعشوائيات","يتحول لكائن فضائي","aliens slum transformation","جنوب أفريقيا","حي شعبي","يتحول يده","سلاح فضائي","وثائقي","prawns","عنصرية","يتغير جسمه"],
-o:"موظف حكومي يتحول تدريجياً لكائن فضائي وهو يحاول يرحّل الفضائيين من جنوب أفريقيا"},
+{id:49,t:"The Silence of the Lambs",i:"/rplLJ2hPcOQmkFhTqUte0MkEb9a.jpg",a:"صمت الحملان",y:1991,r:8.6,g:["إثارة","رعب"],p:["prime"],
+s:["هانيبال ليكتر","يأكل الناس","سجين ذكي","عميلة FBI","قناع","يقتل ويأكل","it puts the lotion","فراشات","clarice","قبو","يسلخ الجلد"],
+o:"عميلة FBI تستعين بقاتل سيكوباثي مسجون عشان يساعدها تمسك قاتل ثاني"},
 
-{id:90,t:"Pacific Rim",i:"/ick5PifI3DqLNbso7pyqvz6H3Hb.jpg",a:"حافة المحيط الهادئ",y:2013,r:6.9,g:["أكشن","خيال علمي"],p:["prime","netflix"],
-s:["روبوتات عملاقة ضد وحوش","giant robots vs monsters","كايجو","ييغر","jaeger kaiju","يتحكمون اثنين بالروبوت","محيط","وحوش من البحر","drift","تزامن عقلي"],
-o:"البشر يبنون روبوتات عملاقة عشان يحاربون وحوش ضخمة تطلع من المحيط"},
+{id:50,t:"Cast Away",i:"/xBeRe1DDWJB0G6KOfIUhQwCplVn.jpg",a:"المنبوذ",y:2000,r:7.8,g:["دراما","مغامرة"],p:["prime","disney"],
+s:["عالق بجزيرة","يتكلم مع كورة","ويلسون","طائرة تطيح","جزيرة وحده","يولع نار","يصنع قارب","توم هانكس","fedex","يفقد الأمل","لحيته طويلة"],
+o:"رجل ينجو من حادث طيارة ويعيش لحاله بجزيرة معزولة ويتكلم مع كورة طائرة"},
 
-{id:91,t:"Godzilla",i:"/aSrgORNH5FI7BE5SenDm0q0bFkT.jpg",a:"غودزيلا",y:2014,r:6.4,g:["أكشن","خيال علمي"],p:["prime"],
+{id:51,t:"Joker",i:"/udDclJoHjhTiwCMW4OAjIBmj8Y.jpg",a:"جوكر",y:2019,r:8.4,g:["دراما","جريمة"],p:["prime"],
+s:["مهرج حزين","يضحك وهو يبكي","يتحول لمجرم","مجتمع ظالم","أرثر","يرقص على السلالم","مكياج","شاحب","وحيد","يقتل بالتلفزيون","باتمان","gotham"],
+o:"رجل مهمش يعاني من مرض يخليه يضحك يتحول لمجرم ورمز للفوضى"},
+
+{id:52,t:"The Wolf of Wall Street",i:"/34m2tygAYBGS1g8fVS7DJecoFDA.jpg",a:"ذئب وول ستريت",y:2013,r:8.2,g:["دراما","كوميدي"],p:["prime"],
+s:["يبيع أسهم","فلوس كثير","حفلات","مخدرات","يرمي فلوس","sell me this pen","يخت","FBI","ليوناردو","وول ستريت","سمسار","بورصة","يمسكونه"],
+o:"سمسار أسهم يصير ملياردير بالاحتيال ويعيش حياة مجنونة لين يلحقونه"},
+
+{id:53,t:"Schindler's List",i:"/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",a:"قائمة شندلر",y:1993,r:9.0,g:["دراما","تاريخي"],p:["netflix"],
+s:["حرب عالمية ثانية","هولوكوست","يهود","ينقذهم","قائمة","أسود وأبيض","مصنع","بنت بالأحمر","ألمان","نازي","يشتريهم","schindler"],
+o:"رجل أعمال ألماني ينقذ أكثر من ألف يهودي من الهولوكوست بتوظيفهم بمصنعه"},
+
+{id:54,t:"Die Hard",i:"/yFihWxQcmqcaBR31QM6Y8gT6aYV.jpg",a:"صعب القتل",y:1988,r:8.2,g:["أكشن","إثارة"],p:["disney"],
+s:["يقاتل إرهابيين ببرج","حفاة على زجاج","yippee ki yay","عيد الميلاد","ناكاتومي","برج","لوس أنجلوس","يتواصل بالراديو","هانز","يسحب على البلاط","شرطي"],
+o:"شرطي يحارب لحاله مجموعة إرهابيين سيطرت على برج بليلة عيد الميلاد"},
+
+{id:55,t:"The Batman",i:"/74xTEgt7R36Fpooo50r9T25onhq.jpg",a:"باتمان",y:2022,r:7.7,g:["أكشن","جريمة"],p:["prime"],
+s:["باتمان محقق","ريدلر","ألغاز","يحقق بجرائم","قوثام مظلمة","مطر","كات وومن","رسائل","كهف","vengeance","سيارة باتمان","كاميرا بالعين"],
+o:"باتمان يحقق بسلسلة جرائم غامضة من قاتل يترك ألغاز ويكشف فساد قوثام"},
+
+{id:56,t:"Moana",i:"/4JeejGugONWpJkbnvL12NRRhHog.jpg",a:"موانا",y:2016,r:7.6,g:["أنيميشن","مغامرة"],p:["disney"],
+s:["بنت تبحر","جزيرة","ماوي","إله","محيط","ديك","بحر","قلب","you're welcome","شعاب","قارب","تعيد القلب","لؤلؤة خضراء"],
+o:"بنت من جزيرة تبحر عبر المحيط مع نص إله عشان تعيد قلب مسروق وتنقذ شعبها"},
+
+{id:57,t:"Deadpool",i:"/en971MEXui9diirXlogOrPKmsEn.jpg",a:"ديدبول",y:2016,r:7.6,g:["أكشن","كوميدي"],p:["disney"],
+s:["يكسر الجدار الرابع","يتكلم مع المشاهد","شفاء سريع","قناع أحمر","كوميدي وعنيف","سيوف","يسخر من كل شي","maximum effort","مشوه","يتجدد","ريان رينولدز"],
+o:"مقاتل مشوه يصير خارق ويطارد اللي سواله كذا بأسلوب كوميدي وعنيف"},
+
+{id:58,t:"Gone Girl",i:"/lv5xShBIDPe9LjMBCga3OzEWBKN.jpg",a:"الفتاة المفقودة",y:2014,r:8.1,g:["إثارة","غموض"],p:["prime","netflix"],
+s:["زوجته تختفي","يشكون فيه","هل قتلها","مختل","خطة","زواج سام","تلاعب","صحافة","cool girl","amazing amy","دم"],
+o:"رجل زوجته تختفي والشكوك كلها تروح عليه لكن الحقيقة أغرب من الخيال"},
+
+{id:59,t:"The Departed",i:"/nT97ifVT2J1yMQmeq20Dmm1pS7a.jpg",a:"المنصرفون",y:2006,r:8.5,g:["جريمة","إثارة"],p:["prime"],
+s:["عميل سري داخل المافيا","مافيا لها عميل بالشرطة","جاسوسين","بوسطن","يحاولون يكشفون بعض","ليوناردو","جاك نيكلسون","مات ديمون","جرذان","يقتلون بعض"],
+o:"عميل شرطة سري داخل المافيا ورجل مافيا سري داخل الشرطة كل واحد يحاول يكشف الثاني"},
+
+{id:60,t:"Monsters, Inc.",i:"/sgheSKxZkttIe8ONFeg6SSi3Ysn.jpg",a:"شركة المرعبين",y:2001,r:8.1,g:["أنيميشن","كوميدي"],p:["disney"],
+s:["وحوش يخوفون الأطفال","بنت صغيرة","سالي","مايك","باب خزانة","صراخ الأطفال طاقة","بوو","مصنع صراخ","أزرق وأخضر","مصنع","سحلية بنفسجية"],
+o:"عالم الوحوش يعتمد على صراخ الأطفال كطاقة وسالي يلقى بنت صغيرة دخلت عالمهم"},
+
+{id:61,t:"Get Out",i:"/tFXcEccEMR0TKPB7MnFbD5lTx1i.jpg",a:"اخرج",y:2017,r:7.7,g:["رعب","إثارة"],p:["prime"],
+s:["عائلة بيضاء","شاب أسود يزور عائلة صديقته","sunken place","يسيطرون على عقله","خادمين غريبين","عيون تدمع","كأس شاي","تنويم","عنصرية","أدمغة"],
+o:"شاب أسود يزور عائلة صديقته البيضاء ويكتشف سر مرعب وراء لطفهم المبالغ فيه"},
+
+{id:62,t:"Saving Private Ryan",i:"/1wY4psJ5NVEhCuOYROwLH2XExM2.jpg",a:"إنقاذ المجند رايان",y:1998,r:8.6,g:["حرب","دراما"],p:["prime"],
+s:["حرب عالمية ثانية","إنزال نورماندي","يدورون على جندي","D-Day","شاطئ","رصاص","يبحثون عن أخو اللي ماتوا","دبابة","جسر","كمين","توم هانكس","ألمان"],
+o:"فرقة أمريكية بالحرب العالمية الثانية مهمتها تلقى جندي إخوانه الثلاثة ماتوا"},
+
+{id:63,t:"Black Panther",i:"/uxzzxijgPIY7slzFvMotPv8wjKA.jpg",a:"النمر الأسود",y:2018,r:7.3,g:["أكشن","خيال علمي"],p:["disney"],
+s:["واكاندا","أفريقيا","فيبرانيوم","ملك","قبائل","تكنولوجيا متقدمة","تشالا","كيلمونجر","عرش","قناع النمر","wakanda forever"],
+o:"ملك واكاندا الجديد يواجه تحدي من قريبه اللي يبي يستخدم تكنولوجيا بلدهم للحرب"},
+
+{id:64,t:"La La Land",i:"/uDO8zWDhfWwoFdKS4fzkUJt0Lf0.jpg",a:"لا لا لاند",y:2016,r:8.0,g:["رومانسي","موسيقي"],p:["prime"],
+s:["يرقصون","لوس أنجلوس","موسيقي","ممثلة وموسيقي","نجوم","يغنون بالشارع","أحلام","هوليوود","بيانو","jazz","غروب","يتفرقون","حب وطموح"],
+o:"ممثلة وموسيقي يقعون بالحب بلوس أنجلوس وكل واحد يحاول يحقق حلمه"},
+
+{id:65,t:"Oldboy",i:"/pWDtjs568ZfOTMbURQBYuT4Rnwd.jpg",a:"أولدبوي",y:2003,r:8.4,g:["إثارة","غموض"],p:["prime"],
+s:["محبوس 15 سنة","يخرج ويدور السبب","مطرقة","ممر","لسان","يقاتل بمطرقة","كوري","أخطبوط","صندوق","سجن غريب","انتقام","لغز"],
+o:"رجل ينحبس 15 سنة بدون سبب وبعد ما يطلع يحاول يعرف مين سجنه وليش"},
+
+{id:66,t:"The Shining",i:"/nRj5511mZdTl4saWEPoj9QroTIu.jpg",a:"البريق",y:1980,r:8.4,g:["رعب"],p:["prime"],
+s:["فندق مهجور","يجن جنونه","here's johnny","فأس","توأم بنات","دم بالمصعد","ثلج","كتابة على الجدار","redrum","متاهة","ولده يشوف أشياء","كاتب"],
+o:"كاتب ياخذ عائلته لفندق مهجور بالشتاء ويبدأ يفقد عقله والفندق يسيطر عليه"},
+
+{id:67,t:"Encanto",i:"/4j0PNHkMr5ax3IA8tjtxcmPU3QT.jpg",a:"سحر",y:2021,r:7.2,g:["أنيميشن","فانتازيا"],p:["disney"],
+s:["عائلة كل واحد عنده قوة","بيت سحري","كولومبيا","we don't talk about Bruno","ميرابيل","ما عندها قوة","شقوق","ورد","قوية","تتنبأ","بيت يتحرك"],
+o:"عائلة كولومبية كل فرد فيها عنده قدرة سحرية إلا بنت وحدة تحاول تنقذ سحر العائلة"},
+
+{id:68,t:"Memento",i:"/yuNs09hvpHVU1cBTCAk9zxsL2oY.jpg",a:"تذكار",y:2000,r:8.4,g:["غموض","إثارة"],p:["prime"],
+s:["ما يتذكر شي","يوشم جسمه","ذاكرة قصيرة","يكتب ملاحظات","فيلم بالعكس","يدور القاتل","صور","تحقيق","وشوم","ينسى كل شي","backwards movie"],
+o:"رجل فقد ذاكرته القصيرة يستخدم الوشوم والصور عشان يلقى قاتل زوجته"},
+
+{id:69,t:"No Country for Old Men",i:"/bj1v6YKF8yHqA489GFfPC5HfSta.jpg",a:"لا بلد للعجائز",y:2007,r:8.2,g:["إثارة","جريمة"],p:["prime"],
+s:["قاتل بجهاز هواء","يقتل بجهاز","عملة","يرمي عملة","صحراء","شنطة فلوس","يهرب بالفلوس","تكساس","حدود المكسيك","شيغور","صمت","bolt gun"],
+o:"رجل يلقى شنطة فلوس بالصحراء وقاتل سيكوباثي يلاحقه بجهاز قتل غريب"},
+
+{id:70,t:"Howl's Moving Castle",i:"/TkTPELv4kC3u1lkloush8skOjE.jpg",a:"قلعة هاول المتحركة",y:2004,r:8.2,g:["أنيميشن","فانتازيا"],p:["netflix"],
+s:["قلعة تمشي","قلعة متحركة","ساحر","بنت تصير عجوزة","ساحرة تلعنها","ميازاكي","كالسيفر","نار حية","حرب","طيران","قلعة غريبة الشكل","هاول"],
+o:"بنت شابة ساحرة تلعنها وتصير عجوز فتروح لقلعة ساحر متحركة وتكتشف أسراره"},
+
+{id:71,t:"Rocky",i:"/cuyBHi28thZiqeXqJMdVVOFr1V.jpg",a:"روكي",y:1976,r:8.1,g:["دراما","رياضة"],p:["prime"],
+s:["ملاكمة","يتدرب ويركض","سلالم","فيلادلفيا","بطل ملاكمة","أدريان","يضرب لحم","يركض بالشارع","تحدي","حلم","underdogs","يصعد السلالم"],
+o:"ملاكم فاشل يحصل على فرصة وحيدة يتحدى فيها بطل العالم بالملاكمة"},
+
+{id:72,t:"The Revenant",i:"/ji3ecJphATlVgWNY0HnEhNm53OS.jpg",a:"العائد",y:2015,r:8.0,g:["مغامرة","دراما"],p:["prime","disney"],
+s:["دب يهاجمه","يبقى حي بالثلج","يدفنونه حي","برد قارس","انتقام","صيادين","يأكل سمك ني","ليوناردو","يزحف","هنود","1820","frontier"],
+o:"صياد يهاجمه دب ورفاقه يتركونه يموت بس يرجع ينتقم"},
+
+{id:73,t:"The Lego Movie",i:"/fZ7yvYGROKqu9j7KFHBMcOMn0h9.jpg",a:"فيلم ليغو",y:2014,r:7.7,g:["أنيميشن","كوميدي"],p:["prime"],
+s:["ليغو","كل شي من ليغو","عالم ليغو","everything is awesome","يبنون","شخص عادي يصير بطل","كراغل","ولد","أبو","تعليمات","إيميت"],
+o:"شخصية ليغو عادية تنختار بالغلط كبطل اللي بينقذ عالم الليغو من الشر"},
+
+{id:74,t:"Train to Busan",i:"/tE05MQOrSKEBDGEMwfCwvRqAD0N.jpg",a:"قطار إلى بوسان",y:2016,r:7.6,g:["رعب","أكشن"],p:["prime"],
+s:["زومبي بالقطار","قطار كوري","أب وبنته","زومبي يركضون","كوريا","يتحولون","عضة","ناس محبوسين بالقطار","يهربون من الزومبي","يضحون"],
+o:"أب وبنته يركبون قطار ويكتشفون إن فيه وباء زومبي وينتشر بالقطار"},
+
+{id:75,t:"Everything Everywhere All at Once",i:"/w3LxiVFoqqKGPNLn6ynA3GU4BOt.jpg",a:"كل شي في كل مكان في نفس الوقت",y:2022,r:7.8,g:["خيال علمي","كوميدي"],p:["prime"],
+s:["أكوان متعددة","صينية","يدين هوت دوغ","ضرائب","عيون قوقل","multiverse","كونغ فو","أم","عائلة","حجر","يتنقلون بين أكوان","كل شي فوضى"],
+o:"أم صينية تكتشف إنها تقدر تتنقل بين أكوان متعددة عشان تنقذ الوجود"},
+
+{id:76,t:"Dune: Part Two",i:"/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",a:"كثبان: الجزء الثاني",y:2024,r:8.0,g:["خيال علمي","أكشن"],p:["prime"],
+s:["صحراء","يقود الفريمن","دودة رملية","حرب","حصاد","سبايس","بول","شاني","يركب الدودة","تيموثي","فريمن يحاربون","مختار"],
+o:"بول يقود الفريمن بحرب ضد الهاركونين ويواجه مصيره كمختار"},
+
+{id:77,t:"Oppenheimer",i:"/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg",a:"أوبنهايمر",y:2023,r:8.3,g:["دراما","تاريخي"],p:["prime"],
+s:["قنبلة ذرية","يصنع قنبلة","ذرة","مشروع مانهاتن","يابان","هيروشيما","فيزياء","عالم","ندم","محاكمة","آينشتاين","I am become death","نولان"],
+o:"قصة العالم أوبنهايمر اللي صنع القنبلة الذرية والصراع النفسي اللي عاشه"},
+
+{id:78,t:"Alien: Romulus",i:"/b33nnKl1GSFbao4l3fZDDqsMx0F.jpg",a:"إيليان: رومولوس",y:2024,r:7.3,g:["رعب","خيال علمي"],p:["disney"],
+s:["فضاء","مخلوق فضائي","سفينة مهجورة","شباب يستكشفون","وجه يمسك","facehugger","دم حمضي","يهربون","محطة فضاء","ريبلي","alien","romulus"],
+o:"مجموعة شباب يلقون محطة فضاء مهجورة ويكتشفون إن فيها مخلوقات فضائية مميتة"},
+
+{id:79,t:"Deadpool & Wolverine",i:"/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",a:"ديدبول وولفرين",y:2024,r:7.6,g:["أكشن","كوميدي"],p:["disney"],
+s:["ديدبول وولفرين","يسخر","مخالب","يتجدد","أكوان","TVA","يقاتلون بعض","يتعاونون","ريان رينولدز","هيو جاكمان","أصفر","أحمر","marvel"],
+o:"ديدبول يتعاون مع ولفرين المتردد عشان ينقذون الأكوان المتعددة"},
+
+{id:80,t:"Beetlejuice Beetlejuice",i:"/kKgQzkUCnQmeTPkyIwHly2t6ZFI.jpg",a:"بيتلجوس بيتلجوس",y:2024,r:6.6,g:["كوميدي","فانتازيا"],p:["prime"],
+s:["بيتلجوس","أشباح","يقولون اسمه ثلاث مرات","عالم الموتى","مايكل كيتون","وينونا رايدر","تيم بيرتون","خطوط سوداء وبيضاء","مقبرة","مجنون","ساندورم"],
+o:"عائلة ديتز ترجع للبيت القديم وتضطر تتعامل مع بيتلجوس من جديد"},
+
+{id:81,t:"Wicked",i:"/c5Tqxeo1UpBvnAc3csUm7j3hlQl.jpg",a:"ويكد",y:2024,r:7.5,g:["فانتازيا","موسيقي"],p:[],
+s:["ساحرة خضراء","ساحرة وردية","أوز","يغنون","مسرحي","صداقة","إلفابا","غليندا","سحر","طيران","مكنسة","emerald city","popular","defying gravity"],
+o:"قصة صداقة ساحرة خضراء وساحرة وردية بعالم أوز وكيف وحدة صارت الساحرة الشريرة"},
+
+{id:82,t:"Mufasa: The Lion King",i:"/lurEK87kukYEh1UXGLmf2u011Pt.jpg",a:"موفاسا: الأسد الملك",y:2024,r:6.5,g:["أنيميشن","مغامرة"],p:["disney"],
+s:["موفاسا","أسد صغير","يتيم","رحلة","أفريقيا","ملك","تاكا","سكار","أخوة","pride lands","lions"],
+o:"قصة أصل موفاسا من أسد يتيم لملك أراضي العزة قبل أحداث الأسد الملك"},
+
+{id:83,t:"Nosferatu",i:"/7a4TuMGpnxJFmyPJG5OWfPMTMU7.jpg",a:"نوسفيراتو",y:2024,r:7.0,g:["رعب"],p:[],
+s:["مصاص دماء","قديم","أسنان طويلة","ظل","ليل","قلعة","أوروبا","كونت","ألماني","رعب قوطي","vampire","nosferatu","يمتص الدم","إيجرز"],
+o:"رجل يزور قلعة كونت غامض يكتشف إنه مصاص دماء قديم يهدد مدينته"},
+
+{id:84,t:"Venom: The Last Dance",i:"/aosm8bFn23MRwPaDwDT4bkg97hp.jpg",a:"فينوم: الرقصة الأخيرة",y:2024,r:5.9,g:["أكشن","خيال علمي"],p:[],
+s:["فينوم","كائن فضائي","يتحول","أسود","يأكل رؤوس","توم هاردي","symbiote","إدي بروك","مطاردة","شكل أسود","لزج","آخر جزء"],
+o:"إدي بروك وفينوم يواجهون آخر مواجهة ضد تهديد يلاحقهم من الفضاء"},
+
+{id:85,t:"Red One",i:"/cdqLnri3NEGcmfnqwk2TSIYtddg.jpg",a:"الواحد الأحمر",y:2024,r:5.5,g:["أكشن","كوميدي"],p:["prime"],
+s:["سانتا كلوز","عيد الميلاد","يختطفون بابا نويل","حارس","يبحثون عنه","ذا روك","كريسماس","شمال","مغامرة","كريس إيفانز"],
+o:"حارس بابا نويل الشخصي يتعاون مع صائد مكافآت عشان يلقون سانتا اللي انخطف"},
+
+{id:86,t:"Inside Out 2",i:"/vpnVM9B6NMmQpWeZvzLwnNJIiFy.jpg",a:"قلباً وقالباً ٢",y:2024,r:7.6,g:["أنيميشن","كوميدي"],p:["disney"],
+s:["مشاعر","فرح","حزن","قلق","حسد","ملل","مراهقة","رايلي","عقل","ذكريات","anxiety","مشاعر جديدة","بيكسار"],
+o:"رايلي تدخل سن المراهقة ومشاعر جديدة مثل القلق والحسد تظهر وتسبب فوضى"},
+
+{id:87,t:"A Minecraft Movie",i:"/yFHHMPMBpNFGbfmsay8eFxErKb2.jpg",a:"فيلم ماينكرافت",y:2025,r:5.5,g:["مغامرة","كوميدي"],p:[],
+s:["ماينكرافت","مكعبات","عالم مكعبات","يبنون","كريبر","يدخلون اللعبة","مناجم","جاك بلاك","crafting","blocks","portal","عالم ثاني","بكسل"],
+o:"مجموعة أشخاص ينتقلون لعالم ماينكرافت المكعب ولازم يتعلمون يبنون ويحاربون عشان يرجعون"},
+
+{id:88,t:"Thunderbolts*",i:"/tFCNTZOr56EiIjhxlvBxLFJLUAq.jpg",a:"ثاندربولتس",y:2025,r:7.0,g:["أكشن","خيال علمي"],p:["disney"],
+s:["فريق أشرار","مارفل","يجمعونهم","مهمة","yelena","باكي","حارس المهام","taskmaster","فالنتينا","anti-heroes","مجموعة","مهمة انتحارية"],
+o:"مجموعة من الأشرار والمنبوذين يتجمعون بمهمة حكومية خطيرة"},
+
+{id:89,t:"Mission: Impossible - The Final Reckoning",i:"/z4VGMsNVAUQfaeXHeYkitFBosmq.jpg",a:"المهمة المستحيلة: الحساب الأخير",y:2025,r:7.5,g:["أكشن","إثارة"],p:[],
+s:["إيثان هانت","توم كروز","مهمة مستحيلة","يتعلق بالطيارة","يركض","قناع","يتسلق","قطار","ذكاء اصطناعي","مطاردة","آخر مهمة","الكيان"],
+o:"إيثان هانت يواجه أخطر تهديد - ذكاء اصطناعي خارج السيطرة - بآخر مهمة له"},
+
+{id:90,t:"The Fantastic Four: First Steps",i:"/iblEC1oPbEPDnbiMuTK48m6uVid.jpg",a:"الأربعة الخارقون",y:2025,r:0,g:["أكشن","خيال علمي"],p:["disney"],
+s:["أربعة خارقين","عائلة","مطاط","نار","اختفاء","قوة","مجال طاقة","صخر","galactus","fantastic four","ريد","سو","جوني","بن","ريترو"],
+o:"أربعة أشخاص يحصلون على قوى خارقة ويواجهون تهديد كوني لعالمهم"},
+
+{id:91,t:"Godzilla",i:"/rrMBuQMhDEJaNJQahGkz4e3fFNM.jpg",a:"غودزيلا",y:2014,r:6.2,g:["أكشن","خيال علمي"],p:["prime"],
 s:["وحش عملاق","يدمر المدينة","giant monster city destruction","غودزيلا","ديناصور كبير","إشعاع","يصرخ","atomic breath","وحوش تقاتل بعض","يابان","سان فرانسيسكو"],
 o:"وحش عملاق قديم يظهر ويدمر المدن والجيش يحاول يوقفه"},
 
@@ -1303,10 +1349,8 @@ function search(query) {
 
 // =====================================================
 // BACKEND API  (AI identifies the movie + TMDB enriches it)
-// Fill API_URL with your Cloudflare Worker URL after deploying it.
-// Leave it "" and the site keeps working on the local database.
 // =====================================================
-const API_URL = ""; // e.g. "https://taraf-alfilm.yourname.workers.dev"
+const API_URL = "";
 
 function mapApiResult(r) {
   return {
@@ -1326,16 +1370,12 @@ function mapApiResult(r) {
   };
 }
 
-// fetch with a timeout so a hung endpoint never freezes the spinner
 function fetchTimeout(url, opts = {}, ms = 13000) {
   const ctrl = new AbortController();
   const id = setTimeout(() => ctrl.abort(), ms);
   return fetch(url, { ...opts, signal: ctrl.signal }).finally(() => clearTimeout(id));
 }
 
-// --- Keyless AI (free, no sign-up) -------------------------------
-// Multi-provider chain: LLM7.io → Kilo AI → Pollinations
-// All free, no account needed, no API key from the user.
 const AI_PROVIDERS = [
   { name:'LLM7',  url:'https://api.llm7.io/v1/chat/completions',
     key:'unused', model:'gpt-4o-mini', ms:15000 },
@@ -1374,7 +1414,6 @@ type: "movie" أو "series". confidence رقم 0-100. إذا ما عرفت نه�
   return [];
 }
 
-// match an AI guess to our local DB (so known titles get real posters)
 function findInLocalDB(cand) {
   const nt = normalize(cand.title || '');
   const na = normalize(cand.titleAr || '');
@@ -1401,15 +1440,11 @@ function mapAiCandidate(cand) {
   };
 }
 
-// Search order: local DB (if strong) → Cloudflare Worker → free AI → local fallback.
 async function doSearch(query) {
   if (!query.trim()) return [];
-
-  // 1) check local DB first — strong matches are instant, skip AI
   const localResults = search(query);
   if (localResults.length && localResults[0].score >= 35) return localResults;
 
-  // 2) your Cloudflare Worker (best — your TMDB+AI keys), if configured
   if (API_URL) {
     try {
       const res = await fetchTimeout(API_URL + '/?q=' + encodeURIComponent(query));
@@ -1418,7 +1453,6 @@ async function doSearch(query) {
     } catch (e) { /* fall through */ }
   }
 
-  // 3) free keyless AI — identifies any movie in the world
   try {
     const cands = await aiIdentify(query);
     if (cands && cands.length) {
@@ -1427,7 +1461,6 @@ async function doSearch(query) {
     }
   } catch (e) { /* fall through */ }
 
-  // 4) return whatever local DB had (even weak matches)
   return localResults;
 }
 
@@ -1525,7 +1558,6 @@ function renderResults(results) {
   });
 }
 
-// loading state while the AI backend is thinking
 function showLoading() {
   defaultState.style.display = 'none';
   noRes.classList.remove('show');
@@ -1533,7 +1565,6 @@ function showLoading() {
   resGrid.innerHTML = '<div class="searching">🔎 نبحث لك في كل الأفلام والمسلسلات...</div>';
 }
 
-// run a search (async: AI backend first, local fallback) with stale-guard
 let searchSeq = 0;
 async function runSearch() {
   const q = qInput.value;
@@ -1543,11 +1574,10 @@ async function runSearch() {
   if (q.trim() === 'ادمن' || qLow === 'admin') { openAdmin(); qInput.value = ''; return; }
   showLoading();
   const results = await doSearch(q);
-  if (mySeq !== searchSeq) return;   // a newer search started — drop stale result
+  if (mySeq !== searchSeq) return;
   renderResults(results);
 }
 
-// debounced typing (400ms — API calls are not free, don't fire every keystroke)
 let timer;
 qInput.addEventListener('input', () => {
   clearTimeout(timer);
@@ -1576,24 +1606,65 @@ document.querySelectorAll('.chip').forEach(chip => {
   });
 });
 
-// welcome onboarding
-const welcomeEl = document.getElementById('welcomeSection');
-const welcomeClose = document.getElementById('welcomeClose');
-const welcomeStart = document.getElementById('welcomeStart');
+// =====================================================
+// SPLASH / LOGIN
+// =====================================================
+const splashPage = document.getElementById('splashPage');
+const splashEnter = document.getElementById('splashEnter');
+const splashSkip = document.getElementById('splashSkip');
+const splashNameInput = document.getElementById('splashName');
+const userGreeting = document.getElementById('userGreeting');
+
+function enterApp() {
+  const name = splashNameInput.value.trim();
+  if (name) {
+    try { localStorage.setItem('taraf_user', name); } catch(e) {}
+    userGreeting.textContent = `أهلاً ${name} 👋`;
+    userGreeting.classList.add('show');
+  }
+  splashPage.classList.add('hidden');
+  try { localStorage.setItem('taraf_entered', '1'); } catch(e) {}
+  qInput.focus();
+}
 
 try {
-  if (localStorage.getItem('waf_welcomed') === '1') {
-    welcomeEl.classList.add('hidden');
+  if (localStorage.getItem('taraf_entered') === '1') {
+    splashPage.classList.add('hidden');
+    const savedName = localStorage.getItem('taraf_user');
+    if (savedName) {
+      userGreeting.textContent = `أهلاً ${savedName} 👋`;
+      userGreeting.classList.add('show');
+    }
   }
 } catch(e) {}
 
-function dismissWelcome() {
-  welcomeEl.classList.add('hidden');
-  try { localStorage.setItem('waf_welcomed', '1'); } catch(e) {}
-  qInput.focus();
-}
-welcomeClose.addEventListener('click', dismissWelcome);
-welcomeStart.addEventListener('click', dismissWelcome);
+splashEnter.addEventListener('click', enterApp);
+splashSkip.addEventListener('click', enterApp);
+splashNameInput.addEventListener('keydown', e => { if (e.key === 'Enter') enterApp(); });
+
+// =====================================================
+// THEME TOGGLE
+// =====================================================
+const themeToggle = document.getElementById('themeToggle');
+try {
+  if (localStorage.getItem('taraf_theme') === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeToggle.textContent = '☀️';
+  }
+} catch(e) {}
+
+themeToggle.addEventListener('click', () => {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  if (isLight) {
+    document.documentElement.removeAttribute('data-theme');
+    themeToggle.textContent = '🌙';
+    try { localStorage.setItem('taraf_theme', 'dark'); } catch(e) {}
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    themeToggle.textContent = '☀️';
+    try { localStorage.setItem('taraf_theme', 'light'); } catch(e) {}
+  }
+});
 
 // rotating placeholder
 const placeholders = [
@@ -1660,7 +1731,7 @@ adminPanel.addEventListener('click', e => {
 });
 adminRefresh.addEventListener('click', loadAdminStats);
 
-// export support (exports whatever is currently shown)
+// export support
 addEventListener('claude:export', e => {
   const rows = lastResults.map(r => ({
     'الفيلم': r.movie.a,
@@ -1673,7 +1744,5 @@ addEventListener('claude:export', e => {
   if (rows.length) e.detail.setRows('#resGrid', rows);
 });
 </script>
-
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
